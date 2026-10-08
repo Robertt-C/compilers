@@ -1,0 +1,12 @@
+/* arquivo so para testar os erros lexicos */
+int a;
+a = 3 @ 4;
+a = a $ 2;
+if (a ! 1) a = 0;
+if (a != 1) a = 0;   /* este e valido */
+a <= a >= a == a;
+/**/ /***/ /* * / ainda dentro
+   do comentario **/ a;
+void main(void) { }
+/* este comentario nunca fecha
+int b;
