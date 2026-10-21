@@ -1,14 +1,14 @@
 /* ===========================================================================
  * main.c - programa principal do compilador C-
  *
- * Nesta etapa ele apenas testa o scanner: chama getToken() ate o fim do
- * arquivo e imprime cada token. Quando o parser existir, este laco sera
- * substituido pela chamada do parser.
+ * O parser atual reconhece a ECFG de expressoes aritmeticas por descida
+ * recursiva. A opcao --scan preserva o rastreio do scanner.
  *
  * Uso: ./cminus programa.cm
  * ===========================================================================
  */
 #include "globals.h"
+#include "parser.h"
 #include "scan.h"
 
 /* variaveis globais declaradas em globals.h */
@@ -55,25 +55,50 @@ static const char *nomeToken(TokenType t)
 int main(int argc, char *argv[])
 {
     TokenType token;
+    int scanOnly = 0;
+    int parseError = 0;
 
-    if (argc != 2) {
-        fprintf(stderr, "Uso: %s <arquivo.cm>\n", argv[0]);
+    if (argc == 3 && strcmp(argv[1], "--scan") == 0)
+        scanOnly = 1;
+    else if (argc != 2) {
+        fprintf(stderr, "Uso: %s [--scan] <arquivo.cm>\n", argv[0]);
         return 1;
     }
 
-    source = fopen(argv[1], "r");
+    if (scanOnly) {
+        source = fopen(argv[2], "r");
+    } else {
+        source = fopen(argv[1], "r");
+    }
+
     if (source == NULL) {
-        fprintf(stderr, "Erro: nao foi possivel abrir o arquivo %s\n", argv[1]);
+        if (scanOnly) {
+            fprintf(stderr, "Erro: nao foi possivel abrir o arquivo %s\n",
+                    argv[2]);
+        } else {
+            fprintf(stderr, "Erro: nao foi possivel abrir o arquivo %s\n",
+                    argv[1]);
+        }
         return 1;
     }
 
-    /* rastreio do scanner: linha, token e lexema */
-    do {
-        token = getToken();
-        if (token != ERROR)       /* o erro ja foi impresso por getToken() */
-            printf("%4d: %-9s %s\n", lineno, nomeToken(token), tokenString);
-    } while (token != ENDFILE);
+    if (scanOnly) {
+        /* rastreio do scanner: linha, token e lexema */
+        do {
+            token = getToken();
+            if (token != ERROR)
+                printf("%4d: %-9s %s\n", lineno, nomeToken(token), tokenString);
+        } while (token != ENDFILE);
+    } else {
+        parseError = parseExpression();
+        if (parseError == 0)
+            printf("Expressao valida.\n");
+    }
 
     fclose(source);
-    return 0;
+    if (scanOnly) {
+        return 0;
+    }
+
+    return parseError;
 }
