@@ -1,8 +1,8 @@
 /* ===========================================================================
  * main.c - programa principal do compilador C-
  *
- * O parser atual reconhece a ECFG de expressoes aritmeticas por descida
- * recursiva. A opcao --scan preserva o rastreio do scanner.
+ * O parser reconhece a ECFG de expressoes aritmeticas gerada pelo Bison.
+ * A opcao --scan preserva o rastreio do scanner.
  *
  * Uso: ./cminus programa.cm
  * ===========================================================================
@@ -16,7 +16,7 @@ FILE *source;
 int   lineno = 1;
 
 /* nome de cada token, para o rastreio do scanner */
-static const char *nomeToken(TokenType t)
+static const char *nomeToken(int t)
 {
     switch (t) {
         case ENDFILE:  return "ENDFILE";
@@ -54,7 +54,7 @@ static const char *nomeToken(TokenType t)
 
 int main(int argc, char *argv[])
 {
-    TokenType token;
+    int token;
     int scanOnly = 0;
     int parseError = 0;
 

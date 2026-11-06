@@ -15,8 +15,11 @@ lex.yy.c: cminus.l
 lex.yy.o: lex.yy.c globals.h scan.h
 	$(CC) $(CFLAGS) -c lex.yy.c
 
-main.o: main.c globals.h scan.h
+main.o: main.c globals.h scan.h parser.h
 	$(CC) $(CFLAGS) -c main.c
+
+parser.c parser.h: parser.y
+	bison -d -o parser.c parser.y
 
 parser.o: parser.c parser.h globals.h scan.h
 	$(CC) $(CFLAGS) -c parser.c

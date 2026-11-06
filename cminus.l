@@ -5,7 +5,6 @@
  * ===========================================================================
  */
 %{
-#include "globals.h"
 #include "scan.h"
 
 /* lexema do ultimo token (declarado em scan.h) */
@@ -92,10 +91,10 @@ letra   [a-zA-Z]
 /* ---------------------------------------------------------------------------
  * getToken(): unica funcao que o resto do compilador usa para ler tokens.
  * ------------------------------------------------------------------------- */
-TokenType getToken(void)
+int getToken(void)
 {
     static int primeiraVez = 1;
-    TokenType  token;
+    int        token;
 
     if (primeiraVez) {            /* liga o flex ao arquivo aberto no main */
         primeiraVez = 0;
@@ -103,7 +102,7 @@ TokenType getToken(void)
         yyin   = source;
     }
 
-    token = (TokenType) yylex();
+    token = yylex();
 
     if (token == ERROR) {
         strncpy(tokenString, lexemaErro, MAXTOKENLEN);
