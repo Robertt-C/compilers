@@ -1,0 +1,28 @@
+/* Exercise every operator and punctuation token. */
+int data[3];
+
+int exercise(int a, int b)
+{
+    int value;
+    value = a + b * 2 / 1 - 3;
+
+    if (value < b) value = value + 1;
+    else value = value - 1;
+    if (value <= b) value = value + 1;
+    if (value > b) value = value - 1;
+    if (value >= b) value = value + 1;
+    if (value == b) value = value - 1;
+    if (value != b) value = value + 1;
+
+    return value;
+}
+
+void main(void)
+{
+    int result;
+    data[0] = exercise(2, 3);
+    result = data[0];
+    while (result > 0) {
+        result = result - 1;
+    }
+}

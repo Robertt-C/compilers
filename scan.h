@@ -6,6 +6,7 @@
 #define SCAN_H
 
 #include "globals.h"
+#include "parser.h"
 
 /* tamanho maximo de um lexema */
 #define MAXTOKENLEN 64
@@ -16,6 +17,6 @@ extern char tokenString[MAXTOKENLEN + 1];
 /* Devolve o proximo token do arquivo 'source'.
  * Em caso de erro lexico, imprime a mensagem e devolve ERROR.
  * No fim do arquivo devolve ENDFILE.                                      */
-TokenType getToken(void);
+int getToken(void);
 
 #endif

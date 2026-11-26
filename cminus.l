@@ -5,7 +5,6 @@
  * ===========================================================================
  */
 %{
-#include "globals.h"
 #include "scan.h"
 
 /* lexema do ultimo token (declarado em scan.h) */
@@ -31,8 +30,21 @@ letra   [a-zA-Z]
 "void"      { return VOID;   }
 "while"     { return WHILE;  }
 
-{letra}+    { return ID;  }
-{digito}+   { return NUM; }
+{letra}+    {
+                yylval.identifier.name = malloc((size_t)yyleng + 1);
+                if (yylval.identifier.name == NULL) {
+                    perror("malloc");
+                    exit(EXIT_FAILURE);
+                }
+                memcpy(yylval.identifier.name, yytext, (size_t)yyleng);
+                yylval.identifier.name[yyleng] = '\0';
+                yylval.identifier.line = lineno;
+                return ID;
+            }
+{digito}+   {
+                yylval.number = atoi(yytext);
+                return NUM;
+            }
 
 "+"         { return PLUS;  }
 "-"         { return MINUS; }
@@ -92,10 +104,10 @@ letra   [a-zA-Z]
 /* ---------------------------------------------------------------------------
  * getToken(): unica funcao que o resto do compilador usa para ler tokens.
  * ------------------------------------------------------------------------- */
-TokenType getToken(void)
+int getToken(void)
 {
     static int primeiraVez = 1;
-    TokenType  token;
+    int        token;
 
     if (primeiraVez) {            /* liga o flex ao arquivo aberto no main */
         primeiraVez = 0;
@@ -103,7 +115,7 @@ TokenType getToken(void)
         yyin   = source;
     }
 
-    token = (TokenType) yylex();
+    token = yylex();
 
     if (token == ERROR) {
         strncpy(tokenString, lexemaErro, MAXTOKENLEN);
