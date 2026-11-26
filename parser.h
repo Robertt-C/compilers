@@ -45,13 +45,23 @@
 extern int yydebug;
 #endif
 /* "%code requires" blocks.  */
-#line 13 "parser.y"
+#line 28 "parser.y"
 
 #include "globals.h"
 
-int parseExpression(void);
+typedef struct {
+    char *name;
+    int line;
+} Identifier;
 
-#line 55 "parser.h"
+enum {
+    TYPE_INT,
+    TYPE_VOID
+};
+
+int parseProgram(void);
+
+#line 65 "parser.h"
 
 /* Token kinds.  */
 #ifndef YYTOKENTYPE
@@ -89,14 +99,26 @@ int parseExpression(void);
     LBRACKET = 282,                /* LBRACKET  */
     RBRACKET = 283,                /* RBRACKET  */
     LBRACE = 284,                  /* LBRACE  */
-    RBRACE = 285                   /* RBRACE  */
+    RBRACE = 285,                  /* RBRACE  */
+    IF_WITHOUT_ELSE = 286          /* IF_WITHOUT_ELSE  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
-typedef int YYSTYPE;
+union YYSTYPE
+{
+#line 44 "parser.y"
+
+    Identifier identifier;
+    int number;
+    int type;
+
+#line 119 "parser.h"
+
+};
+typedef union YYSTYPE YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define YYSTYPE_IS_DECLARED 1
 #endif

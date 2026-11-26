@@ -802,122 +802,135 @@ YY_RULE_SETUP
 case 7:
 YY_RULE_SETUP
 #line 33 "cminus.l"
-{ return ID;  }
+{
+                yylval.identifier.name = malloc((size_t)yyleng + 1);
+                if (yylval.identifier.name == NULL) {
+                    perror("malloc");
+                    exit(EXIT_FAILURE);
+                }
+                memcpy(yylval.identifier.name, yytext, (size_t)yyleng);
+                yylval.identifier.name[yyleng] = '\0';
+                yylval.identifier.line = lineno;
+                return ID;
+            }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 34 "cminus.l"
-{ return NUM; }
+#line 44 "cminus.l"
+{
+                yylval.number = atoi(yytext);
+                return NUM;
+            }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 36 "cminus.l"
+#line 49 "cminus.l"
 { return PLUS;  }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 37 "cminus.l"
+#line 50 "cminus.l"
 { return MINUS; }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 38 "cminus.l"
+#line 51 "cminus.l"
 { return TIMES; }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 39 "cminus.l"
+#line 52 "cminus.l"
 { return OVER;  }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 41 "cminus.l"
+#line 54 "cminus.l"
 { return LE; }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 42 "cminus.l"
+#line 55 "cminus.l"
 { return LT; }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 43 "cminus.l"
+#line 56 "cminus.l"
 { return GE; }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 44 "cminus.l"
+#line 57 "cminus.l"
 { return GT; }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 45 "cminus.l"
+#line 58 "cminus.l"
 { return EQ; }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 46 "cminus.l"
+#line 59 "cminus.l"
 { return NE; }
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 48 "cminus.l"
+#line 61 "cminus.l"
 { return ASSIGN; }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 49 "cminus.l"
+#line 62 "cminus.l"
 { return SEMI;   }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 50 "cminus.l"
+#line 63 "cminus.l"
 { return COMMA;  }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 52 "cminus.l"
+#line 65 "cminus.l"
 { return LPAREN;   }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 53 "cminus.l"
+#line 66 "cminus.l"
 { return RPAREN;   }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 54 "cminus.l"
+#line 67 "cminus.l"
 { return LBRACKET; }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 55 "cminus.l"
+#line 68 "cminus.l"
 { return RBRACKET; }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 56 "cminus.l"
+#line 69 "cminus.l"
 { return LBRACE;   }
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 57 "cminus.l"
+#line 70 "cminus.l"
 { return RBRACE;   }
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 59 "cminus.l"
+#line 72 "cminus.l"
 { /* espaco em branco: ignora */ }
 	YY_BREAK
 case 29:
 /* rule 29 can match eol */
 YY_RULE_SETUP
-#line 60 "cminus.l"
+#line 73 "cminus.l"
 { lineno++; }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 62 "cminus.l"
+#line 75 "cminus.l"
 {
               /* Comentario: consome ate encontrar o fechamento.
                * Se o arquivo acabar antes, e erro lexico, reportado na
@@ -940,7 +953,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 82 "cminus.l"
+#line 95 "cminus.l"
 {
               /* qualquer caractere que nenhuma regra acima reconheceu */
               lexemaErro = yytext;
@@ -950,10 +963,10 @@ YY_RULE_SETUP
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 89 "cminus.l"
+#line 102 "cminus.l"
 ECHO;
 	YY_BREAK
-#line 957 "lex.yy.c"
+#line 970 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1921,7 +1934,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 89 "cminus.l"
+#line 102 "cminus.l"
 
 
 /* ---------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 /* ===========================================================================
  * main.c - programa principal do compilador C-
  *
- * O parser reconhece a ECFG de expressoes aritmeticas gerada pelo Bison.
+ * O parser reconhece a gramatica C- gerada pelo Bison.
  * A opcao --scan preserva o rastreio do scanner.
  *
  * Uso: ./cminus programa.cm
@@ -10,6 +10,7 @@
 #include "globals.h"
 #include "parser.h"
 #include "scan.h"
+#include "symtab.h"
 
 /* variaveis globais declaradas em globals.h */
 FILE *source;
@@ -88,11 +89,15 @@ int main(int argc, char *argv[])
             token = getToken();
             if (token != ERROR)
                 printf("%4d: %-9s %s\n", lineno, nomeToken(token), tokenString);
+            if (token == ID)
+                free(yylval.identifier.name);
         } while (token != ENDFILE);
     } else {
-        parseError = parseExpression();
-        if (parseError == 0)
-            printf("Expressao valida.\n");
+        parseError = parseProgram();
+        if (parseError == 0) {
+            printf("Programa valido.\n");
+            printSymTab(stdout);
+        }
     }
 
     fclose(source);

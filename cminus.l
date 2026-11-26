@@ -30,8 +30,21 @@ letra   [a-zA-Z]
 "void"      { return VOID;   }
 "while"     { return WHILE;  }
 
-{letra}+    { return ID;  }
-{digito}+   { return NUM; }
+{letra}+    {
+                yylval.identifier.name = malloc((size_t)yyleng + 1);
+                if (yylval.identifier.name == NULL) {
+                    perror("malloc");
+                    exit(EXIT_FAILURE);
+                }
+                memcpy(yylval.identifier.name, yytext, (size_t)yyleng);
+                yylval.identifier.name[yyleng] = '\0';
+                yylval.identifier.line = lineno;
+                return ID;
+            }
+{digito}+   {
+                yylval.number = atoi(yytext);
+                return NUM;
+            }
 
 "+"         { return PLUS;  }
 "-"         { return MINUS; }
