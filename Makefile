@@ -36,7 +36,8 @@ analyze.o: analyze.c analyze.h globals.h symtab.h util.h
 	$(CC) $(CFLAGS) -c analyze.c
 
 # programas com erros semanticos: a saida deve conter exatamente as linhas
-# de erro de testes/<nome>.esperado
+# de erro de testes/<nome>.esperado (--strip-trailing-cr ignora o fim de
+# linha CRLF que o Git do Windows grava nesses arquivos)
 ERROS_SEMANTICOS = semantico sem-main main-fora-de-ordem
 
 teste: cminus
@@ -46,7 +47,11 @@ teste: cminus
 	./cminus testes/control-flow.cm
 	./cminus testes/escopos.cm
 	@! ./cminus testes/syntax-error.cm >/dev/null 2>&1
-	@for t in $(ERROS_SEMANTICOS); do 	    ./cminus testes/$$t.cm | grep '^ERRO' | diff testes/$$t.esperado - 	        || exit 1; 	    echo "ok: erros semanticos de testes/$$t.cm"; 	done
+	@for t in $(ERROS_SEMANTICOS); do \
+	    ./cminus testes/$$t.cm | grep '^ERRO' \
+	        | diff --strip-trailing-cr testes/$$t.esperado - || exit 1; \
+	    echo "ok: erros semanticos de testes/$$t.cm"; \
+	done
 	./cminus --scan testes/mdc.cm
 	./cminus --scan testes/sort.cm
 	./cminus --scan testes/lexer-parser.cm
