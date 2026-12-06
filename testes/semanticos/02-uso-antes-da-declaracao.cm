@@ -1,0 +1,15 @@
+/* ERRO SEMANTICO: em C- todo nome deve ser declarado ANTES do uso. A
+   variavel 'total' existe no programa, mas e declarada depois da funcao
+   que a usa. */
+void zera(void)
+{
+    total = 0;           /* ERRO: total ainda nao foi declarada */
+}
+
+int total;
+
+void main(void)
+{
+    zera();
+    output(total);       /* valido: aqui total ja foi declarada */
+}

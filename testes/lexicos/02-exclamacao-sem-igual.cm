@@ -1,0 +1,8 @@
+/* ERRO LEXICO: '!' sozinho. Em C- o '!' so existe no operador '!='. */
+void main(void)
+{
+    int a;
+    a = input();
+    if (a ! 1)           /* ERRO: '!' (o correto seria '!=') */
+        output(a);
+}

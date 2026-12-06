@@ -1,0 +1,39 @@
+ERRO SEMÂNTICO: zero LINHA: 3 (tamanho do vetor 'zero' deve ser um numero positivo)
+ERRO SEMÂNTICO: v LINHA: 8 (tamanho do vetor 'v' deve ser um numero positivo)
+ERRO SEMÂNTICO: w LINHA: 9 (tamanho do vetor 'w' deve ser um numero positivo)
+
+Arvore sintatica:
+  Declaracao de vetor: int zero[]
+    Const: 0
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int n
+      Declaracao de vetor: int v[]
+        Id: n
+      Declaracao de vetor: int w[]
+        Op: +
+          Const: 2
+          Const: 3
+      Declaracao de vetor: int ok[]
+        Const: 5
+      Atribuicao: =
+        Id: n
+        Const: 5
+      Atribuicao: =
+        Vetor: ok
+          Const: 0
+        Id: n
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global        
+zero           vetor         int   global         3
+main           funcao        void  global         5
+n              variavel      int   main           7 8 11 12
+v              vetor         int   main           8
+w              vetor         int   main           9
+ok             vetor         int   main           10 12
+
+3 erro(s) semantico(s) encontrado(s).

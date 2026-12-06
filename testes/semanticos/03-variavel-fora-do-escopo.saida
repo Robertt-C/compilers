@@ -1,0 +1,48 @@
+ERRO SEMÂNTICO: dobro LINHA: 20 (variavel 'dobro' nao declarada)
+ERRO SEMÂNTICO: local LINHA: 21 (variavel 'local' nao declarada)
+
+Arvore sintatica:
+  Declaracao de funcao: int f
+    Bloco
+      Declaracao de variavel: int local
+      Atribuicao: =
+        Id: local
+        Const: 1
+      Return
+        Id: local
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Chamada: input
+      If
+        Op: >
+          Id: x
+          Const: 0
+        Bloco
+          Declaracao de variavel: int dobro
+          Atribuicao: =
+            Id: dobro
+            Op: *
+              Id: x
+              Const: 2
+          Chamada: output
+            Id: dobro
+      Chamada: output
+        Id: dobro
+      Chamada: output
+        Id: local
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global         14
+output         funcao        void  global         18 20 21
+f              funcao        int   global         4
+local          variavel      int   f              6 7 8
+main           funcao        void  global         11
+x              variavel      int   main           13 14 15 17
+dobro          variavel      int   main           16 17 18
+
+2 erro(s) semantico(s) encontrado(s).

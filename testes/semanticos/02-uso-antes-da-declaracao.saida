@@ -1,0 +1,25 @@
+ERRO SEMÂNTICO: total LINHA: 6 (variavel 'total' nao declarada)
+
+Arvore sintatica:
+  Declaracao de funcao: void zera
+    Bloco
+      Atribuicao: =
+        Id: total
+        Const: 0
+  Declaracao de variavel: int total
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: zera
+      Chamada: output
+        Id: total
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         14
+zera           funcao        void  global         4 13
+total          variavel      int   global         9 14
+main           funcao        void  global         11
+
+1 erro(s) semantico(s) encontrado(s).

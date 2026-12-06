@@ -1,0 +1,23 @@
+ERRO SEMÂNTICO: y LINHA: 5 (variavel 'y' nao declarada)
+
+Arvore sintatica:
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Op: +
+          Id: y
+          Const: 1
+      Chamada: output
+        Id: x
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         6
+main           funcao        void  global         2
+x              variavel      int   main           4 5 6
+
+1 erro(s) semantico(s) encontrado(s).

@@ -1,4 +1,4 @@
-/* arquivo so para testar os erros lexicos */
+/* ERRO LEXICO: varios erros; veja os tokens com ./cminus --scan */
 int a;
 a = 3 @ 4;
 a = a $ 2;

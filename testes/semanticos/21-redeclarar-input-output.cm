@@ -1,0 +1,14 @@
+/* ERRO SEMANTICO: input() e output() sao predefinidas no escopo global,
+   como se o programa ja comecasse com as suas declaracoes; declara-las de
+   novo e repetir um nome no mesmo escopo. */
+int input;               /* ERRO */
+
+void output(int x)       /* ERRO */
+{
+    return;
+}
+
+void main(void)
+{
+    output(1);
+}

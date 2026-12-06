@@ -1,0 +1,9 @@
+/* ERRO SINTATICO: em C- as declaracoes locais vem antes dos comandos do
+   bloco. Uma declaracao depois de um comando e erro de sintaxe. */
+void main(void)
+{
+    int x;
+    x = 1;
+    int y;               /* ERRO: declaracao depois de comando */
+    output(x);
+}

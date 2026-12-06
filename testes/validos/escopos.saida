@@ -1,0 +1,55 @@
+
+Arvore sintatica:
+  Declaracao de variavel: int x
+  Declaracao de funcao: int f
+    Parametro: int x
+    Bloco
+      Bloco
+        Declaracao de variavel: int t
+        Atribuicao: =
+          Id: t
+          Id: x
+      Bloco
+        Declaracao de variavel: int t
+        Atribuicao: =
+          Id: t
+          Op: +
+            Id: x
+            Const: 1
+        Atribuicao: =
+          Id: x
+          Id: t
+      If
+        Op: <
+          Id: x
+          Const: 0
+        Chamada: main
+      Return
+        Id: x
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int y
+      Atribuicao: =
+        Id: y
+        Chamada: input
+      Atribuicao: =
+        Id: x
+        Chamada: f
+          Id: y
+      Chamada: output
+        Id: x
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global         16
+output         funcao        void  global         18
+x              variavel      int   global         2 17 18
+f              funcao        int   global         4 17
+x              parametro     int   f              4 6 7 8 9 10
+t              variavel      int   f              6 6
+t              variavel      int   f              7 7 8
+main           funcao        void  global         13
+y              variavel      int   main           15 16 17
+
+Programa valido: nenhum erro encontrado.

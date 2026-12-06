@@ -1,0 +1,12 @@
+ERRO SINTÁTICO: a LINHA: 3
+ERRO LÉXICO: @ LINHA: 3
+ERRO SINTÁTICO: a LINHA: 4
+ERRO LÉXICO: $ LINHA: 4
+ERRO SINTÁTICO: if LINHA: 5
+ERRO LÉXICO: ! LINHA: 5
+ERRO SINTÁTICO: if LINHA: 6
+ERRO SINTÁTICO: a LINHA: 7
+ERRO SINTÁTICO: a LINHA: 9
+ERRO LÉXICO: /* LINHA: 11
+
+Compilacao interrompida por erro(s) lexico(s) ou sintatico(s): a analise semantica, a arvore e a tabela de simbolos nao sao geradas.

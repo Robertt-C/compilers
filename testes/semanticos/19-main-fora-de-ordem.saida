@@ -1,0 +1,18 @@
+ERRO SEMÂNTICO: main LINHA: 2 (main deve ser a ultima declaracao do programa)
+
+Arvore sintatica:
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: output
+        Const: 1
+  Declaracao de variavel: int depois
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         4
+main           funcao        void  global         2
+depois         variavel      int   global         7
+
+1 erro(s) semantico(s) encontrado(s).

@@ -1,0 +1,25 @@
+/* ERRO SEMANTICO: o argumento deve combinar com o parametro: parametro int
+   recebe um valor int; parametro vetor (int a[]) recebe o nome de um
+   vetor, sem indice. */
+int v[4];
+
+int primeiro(int a[])
+{
+    return a[0];
+}
+
+int dobro(int n)
+{
+    return n * 2;
+}
+
+void main(void)
+{
+    int x;
+    x = 1;
+    x = primeiro(x);     /* ERRO: int onde se espera vetor */
+    x = primeiro(v[1]);  /* ERRO: elemento, nao o vetor */
+    x = dobro(v);        /* ERRO: vetor onde se espera int */
+    output(v);           /* ERRO: vetor onde se espera int */
+    x = primeiro(v);     /* valido */
+}

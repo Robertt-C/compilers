@@ -1,0 +1,45 @@
+ERRO SEMÂNTICO: soma LINHA: 11 ('soma' espera 2 argumento(s), mas recebeu 1)
+ERRO SEMÂNTICO: soma LINHA: 12 ('soma' espera 2 argumento(s), mas recebeu 3)
+ERRO SEMÂNTICO: input LINHA: 13 ('input' espera 0 argumento(s), mas recebeu 1)
+ERRO SEMÂNTICO: output LINHA: 14 ('output' espera 1 argumento(s), mas recebeu 0)
+
+Arvore sintatica:
+  Declaracao de funcao: int soma
+    Parametro: int a
+    Parametro: int b
+    Bloco
+      Return
+        Op: +
+          Id: a
+          Id: b
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Chamada: soma
+          Const: 1
+      Atribuicao: =
+        Id: x
+        Chamada: soma
+          Const: 1
+          Const: 2
+          Const: 3
+      Atribuicao: =
+        Id: x
+        Chamada: input
+          Const: 7
+      Chamada: output
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global         13
+output         funcao        void  global         14
+soma           funcao        int   global         3 11 12
+a              parametro     int   soma           3 5
+b              parametro     int   soma           3 5
+main           funcao        void  global         8
+x              variavel      int   main           10 11 12 13
+
+4 erro(s) semantico(s) encontrado(s).

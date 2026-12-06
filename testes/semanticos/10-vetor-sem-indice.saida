@@ -1,0 +1,50 @@
+ERRO SEMÂNTICO: a LINHA: 7 (vetor 'a' usado sem indice em retorno)
+ERRO SEMÂNTICO: v LINHA: 13 (vetor 'v' usado sem indice em atribuicao)
+ERRO SEMÂNTICO: v LINHA: 14 (vetor 'v' usado sem indice em expressao)
+ERRO SEMÂNTICO: v LINHA: 15 (atribuicao ao vetor 'v' sem indice)
+ERRO SEMÂNTICO: v LINHA: 16 (vetor 'v' usado sem indice em condicao do if)
+
+Arvore sintatica:
+  Declaracao de vetor: int v[]
+    Const: 3
+  Declaracao de funcao: int primeiro
+    Parametro vetor: int a[]
+    Bloco
+      Return
+        Id: a
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Id: v
+      Atribuicao: =
+        Id: x
+        Op: +
+          Id: v
+          Const: 1
+      Atribuicao: =
+        Id: v
+        Const: 1
+      If
+        Id: v
+        Atribuicao: =
+          Id: x
+          Const: 1
+      Atribuicao: =
+        Id: x
+        Chamada: primeiro
+          Id: v
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global        
+v              vetor         int   global         3 13 14 15 16 17
+primeiro       funcao        int   global         5 17
+a              param. vetor  int   primeiro       5 7
+main           funcao        void  global         10
+x              variavel      int   main           12 13 14 16 17
+
+5 erro(s) semantico(s) encontrado(s).

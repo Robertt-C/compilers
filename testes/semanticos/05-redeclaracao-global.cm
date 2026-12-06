@@ -1,0 +1,16 @@
+/* ERRO SEMANTICO: dois identificadores com o mesmo nome no escopo global,
+   seja variavel com variavel ou variavel com funcao. */
+int contador;
+int contador;            /* ERRO: contador ja foi declarado */
+
+int valor(void)
+{
+    return 1;
+}
+
+int valor;               /* ERRO: valor ja e o nome de uma funcao */
+
+void main(void)
+{
+    output(valor());
+}

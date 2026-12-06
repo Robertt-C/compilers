@@ -1,0 +1,59 @@
+ERRO SEMÂNTICO: nada LINHA: 12 (funcao void 'nada' nao retorna valor para retorno)
+ERRO SEMÂNTICO: nada LINHA: 19 (funcao void 'nada' nao retorna valor para atribuicao)
+ERRO SEMÂNTICO: nada LINHA: 20 (funcao void 'nada' nao retorna valor para expressao)
+ERRO SEMÂNTICO: nada LINHA: 21 (funcao void 'nada' nao retorna valor para condicao do if)
+ERRO SEMÂNTICO: nada LINHA: 22 (funcao void 'nada' nao retorna valor para condicao do while)
+ERRO SEMÂNTICO: nada LINHA: 23 (funcao void 'nada' nao retorna valor para indice de vetor)
+ERRO SEMÂNTICO: output LINHA: 24 (argumento 1 de 'output' e uma funcao void)
+
+Arvore sintatica:
+  Declaracao de vetor: int v[]
+    Const: 5
+  Declaracao de funcao: void nada
+    Bloco
+      Return
+  Declaracao de funcao: int f
+    Bloco
+      Return
+        Chamada: nada
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Chamada: nada
+      Atribuicao: =
+        Id: x
+        Chamada: nada
+      Atribuicao: =
+        Id: x
+        Op: +
+          Const: 1
+          Chamada: nada
+      If
+        Chamada: nada
+        Atribuicao: =
+          Id: x
+          Const: 1
+      While
+        Chamada: nada
+        Atribuicao: =
+          Id: x
+          Const: 1
+      Atribuicao: =
+        Id: x
+        Vetor: v
+          Chamada: nada
+      Chamada: output
+        Chamada: nada
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         24
+v              vetor         int   global         3 23
+nada           funcao        void  global         5 12 18 19 20 21 22 23 24
+f              funcao        int   global         10
+main           funcao        void  global         15
+x              variavel      int   main           17 19 20 21 22 23
+
+7 erro(s) semantico(s) encontrado(s).

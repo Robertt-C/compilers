@@ -1,0 +1,6 @@
+/* ERRO SEMANTICO: a ultima declaracao deve ser exatamente void main(void),
+   sem retorno int e sem parametros. */
+int main(int n)          /* ERRO */
+{
+    return n;
+}

@@ -1,0 +1,38 @@
+ERRO SEMÂNTICO: dobro LINHA: 11 (funcao 'dobro' usada como variavel)
+ERRO SEMÂNTICO: dobro LINHA: 12 (funcao 'dobro' usada como variavel)
+ERRO SEMÂNTICO: dobro LINHA: 13 (funcao 'dobro' usada como variavel)
+
+Arvore sintatica:
+  Declaracao de funcao: int dobro
+    Parametro: int n
+    Bloco
+      Return
+        Op: *
+          Id: n
+          Const: 2
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Id: dobro
+      Atribuicao: =
+        Id: dobro
+        Const: 4
+      Atribuicao: =
+        Id: x
+        Op: +
+          Id: dobro
+          Const: 1
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global        
+dobro          funcao        int   global         3 11 12 13
+n              parametro     int   dobro          3 5
+main           funcao        void  global         8
+x              variavel      int   main           10 11 13
+
+3 erro(s) semantico(s) encontrado(s).

@@ -1,0 +1,138 @@
+ERRO SEMÂNTICO: g LINHA: 4 ('g' ja foi declarado no escopo global)
+ERRO SEMÂNTICO: v LINHA: 5 (variavel 'v' declarada como void)
+ERRO SEMÂNTICO: proc LINHA: 10 (funcao void 'proc' nao pode retornar valor)
+ERRO SEMÂNTICO: a LINHA: 15 ('a' ja foi declarado no escopo soma)
+ERRO SEMÂNTICO: soma LINHA: 16 (funcao int 'soma' deve retornar um valor)
+ERRO SEMÂNTICO: naoExiste LINHA: 27 (variavel 'naoExiste' nao declarada)
+ERRO SEMÂNTICO: fantasma LINHA: 28 (funcao 'fantasma' nao declarada)
+ERRO SEMÂNTICO: proc LINHA: 29 (funcao void 'proc' nao retorna valor para atribuicao)
+ERRO SEMÂNTICO: proc LINHA: 30 (funcao void 'proc' nao retorna valor para expressao)
+ERRO SEMÂNTICO: vet LINHA: 31 (atribuicao ao vetor 'vet' sem indice)
+ERRO SEMÂNTICO: vet LINHA: 32 (vetor 'vet' usado sem indice em expressao)
+ERRO SEMÂNTICO: x LINHA: 33 ('x' nao e um vetor)
+ERRO SEMÂNTICO: soma LINHA: 34 ('soma' espera 2 argumento(s), mas recebeu 1)
+ERRO SEMÂNTICO: soma LINHA: 35 ('soma' espera 2 argumento(s), mas recebeu 3)
+ERRO SEMÂNTICO: usaVetor LINHA: 36 (argumento 1 de 'usaVetor' deve ser um vetor)
+ERRO SEMÂNTICO: soma LINHA: 37 (argumento 1 de 'soma' deve ser int, nao vetor)
+ERRO SEMÂNTICO: g LINHA: 38 ('g' nao e uma funcao)
+ERRO SEMÂNTICO: soma LINHA: 39 (funcao 'soma' usada como variavel)
+ERRO SEMÂNTICO: proc LINHA: 40 (funcao void 'proc' nao retorna valor para condicao do if)
+ERRO SEMÂNTICO: vet LINHA: 41 (vetor 'vet' usado sem indice em condicao do while)
+ERRO SEMÂNTICO: proc LINHA: 42 (funcao void 'proc' nao retorna valor para indice de vetor)
+
+Arvore sintatica:
+  Declaracao de variavel: int g
+  Declaracao de variavel: int g
+  Declaracao de variavel: void v
+  Declaracao de vetor: int vet[]
+    Const: 5
+  Declaracao de funcao: void proc
+    Bloco
+      Return
+        Const: 1
+  Declaracao de funcao: int soma
+    Parametro: int a
+    Parametro: int b
+    Bloco
+      Declaracao de variavel: int a
+      Return
+  Declaracao de funcao: int usaVetor
+    Parametro vetor: int w[]
+    Bloco
+      Return
+        Vetor: w
+          Const: 0
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Id: naoExiste
+      Atribuicao: =
+        Id: x
+        Chamada: fantasma
+          Const: 1
+      Atribuicao: =
+        Id: x
+        Chamada: proc
+      Atribuicao: =
+        Id: x
+        Op: +
+          Id: x
+          Chamada: proc
+      Atribuicao: =
+        Id: vet
+        Const: 3
+      Atribuicao: =
+        Id: x
+        Op: +
+          Id: vet
+          Const: 1
+      Atribuicao: =
+        Id: x
+        Vetor: x
+          Const: 2
+      Atribuicao: =
+        Id: x
+        Chamada: soma
+          Const: 1
+      Atribuicao: =
+        Id: x
+        Chamada: soma
+          Const: 1
+          Const: 2
+          Const: 3
+      Atribuicao: =
+        Id: x
+        Chamada: usaVetor
+          Id: x
+      Atribuicao: =
+        Id: x
+        Chamada: soma
+          Id: vet
+          Const: 1
+      Atribuicao: =
+        Id: x
+        Chamada: g
+      Atribuicao: =
+        Id: soma
+        Const: 2
+      If
+        Chamada: proc
+        Atribuicao: =
+          Id: x
+          Const: 1
+      While
+        Id: vet
+        Atribuicao: =
+          Id: x
+          Const: 1
+      Atribuicao: =
+        Id: x
+        Vetor: vet
+          Chamada: proc
+      Chamada: output
+        Chamada: input
+      Atribuicao: =
+        Id: x
+        Chamada: usaVetor
+          Id: vet
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global         43
+output         funcao        void  global         43
+g              variavel      int   global         3 38
+v              variavel      void  global         5
+vet            vetor         int   global         6 31 32 37 41 42 44
+proc           funcao        void  global         8 29 30 40 42
+soma           funcao        int   global         13 34 35 37 39
+a              parametro     int   soma           13
+b              parametro     int   soma           13
+usaVetor       funcao        int   global         19 36 44
+w              param. vetor  int   usaVetor       19 21
+main           funcao        void  global         24
+x              variavel      int   main           26 27 28 29 30 30 32 33 33 34 35 36 36 37 38 40 41 42 44
+
+21 erro(s) semantico(s) encontrado(s).

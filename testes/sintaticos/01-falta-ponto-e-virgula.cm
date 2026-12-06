@@ -1,0 +1,9 @@
+/* ERRO SINTATICO: falta o ';' no fim de um comando. O erro e acusado no
+   token seguinte ('y'), onde o parser percebe que o comando nao acabou. */
+void main(void)
+{
+    int x; int y;
+    x = 1                /* falta ';' aqui */
+    y = 2;               /* ERRO acusado no 'y' */
+    output(x + y);
+}

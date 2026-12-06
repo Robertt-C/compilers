@@ -1,0 +1,119 @@
+
+Arvore sintatica:
+  Declaracao de vetor: int data[]
+    Const: 3
+  Declaracao de funcao: int exercise
+    Parametro: int a
+    Parametro: int b
+    Bloco
+      Declaracao de variavel: int value
+      Atribuicao: =
+        Id: value
+        Op: -
+          Op: +
+            Id: a
+            Op: /
+              Op: *
+                Id: b
+                Const: 2
+              Const: 1
+          Const: 3
+      If
+        Op: <
+          Id: value
+          Id: b
+        Atribuicao: =
+          Id: value
+          Op: +
+            Id: value
+            Const: 1
+        Atribuicao: =
+          Id: value
+          Op: -
+            Id: value
+            Const: 1
+      If
+        Op: <=
+          Id: value
+          Id: b
+        Atribuicao: =
+          Id: value
+          Op: +
+            Id: value
+            Const: 1
+      If
+        Op: >
+          Id: value
+          Id: b
+        Atribuicao: =
+          Id: value
+          Op: -
+            Id: value
+            Const: 1
+      If
+        Op: >=
+          Id: value
+          Id: b
+        Atribuicao: =
+          Id: value
+          Op: +
+            Id: value
+            Const: 1
+      If
+        Op: ==
+          Id: value
+          Id: b
+        Atribuicao: =
+          Id: value
+          Op: -
+            Id: value
+            Const: 1
+      If
+        Op: !=
+          Id: value
+          Id: b
+        Atribuicao: =
+          Id: value
+          Op: +
+            Id: value
+            Const: 1
+      Return
+        Id: value
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int result
+      Atribuicao: =
+        Vetor: data
+          Const: 0
+        Chamada: exercise
+          Const: 2
+          Const: 3
+      Atribuicao: =
+        Id: result
+        Vetor: data
+          Const: 0
+      While
+        Op: >
+          Id: result
+          Const: 0
+        Bloco
+          Atribuicao: =
+            Id: result
+            Op: -
+              Id: result
+              Const: 1
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global        
+data           vetor         int   global         2 23 24
+exercise       funcao        int   global         4 23
+a              parametro     int   exercise       4 7
+b              parametro     int   exercise       4 7 9 11 12 13 14 15
+value          variavel      int   exercise       6 7 9 9 9 10 10 11 11 11 12 12 12 13 13 13 14 14 14 15 15 15 17
+main           funcao        void  global         20
+result         variavel      int   main           22 24 25 26 26
+
+Programa valido: nenhum erro encontrado.

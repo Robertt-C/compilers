@@ -1,0 +1,30 @@
+ERRO SEMÂNTICO: x LINHA: 8 ('x' nao e uma funcao)
+ERRO SEMÂNTICO: v LINHA: 9 ('v' nao e uma funcao)
+
+Arvore sintatica:
+  Declaracao de vetor: int v[]
+    Const: 2
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Const: 1
+      Atribuicao: =
+        Id: x
+        Chamada: x
+          Const: 2
+      Atribuicao: =
+        Id: x
+        Chamada: v
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global        
+v              vetor         int   global         2 9
+main           funcao        void  global         4
+x              variavel      int   main           6 7 8 8 9
+
+2 erro(s) semantico(s) encontrado(s).

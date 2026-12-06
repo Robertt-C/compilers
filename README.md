@@ -36,24 +36,47 @@ de simbolos, porque `main` ainda nao tem entrada na tabela nesse ponto.
 
 ## Uso
 
+Requer `gcc` e `make`. O `flex` e o `bison` so sao necessarios se `cminus.l`
+ou `parser.y` forem alterados, pois `lex.yy.c`, `parser.c` e `parser.h` ja
+estao no repositorio.
+
 ```sh
-make
-./cminus testes/mdc.cm
-make teste
+make                                  # compila o executavel cminus
+./cminus testes/validos/mdc.cm        # compila um programa C-
+make teste                            # roda todos os testes
 ```
 
-O modo `--scan` continua disponivel para inspecionar os tokens:
+Ao compilar um programa, o `cminus` imprime:
+
+- sem erros: a arvore sintatica, a tabela de simbolos e
+  `Programa valido: nenhum erro encontrado.`;
+- com erros semanticos: os `ERRO SEMÂNTICO`, a arvore, a tabela e a
+  quantidade de erros;
+- com erros lexicos ou sintaticos: os `ERRO LÉXICO` / `ERRO SINTÁTICO` e o
+  aviso de que a compilacao foi interrompida.
+
+O codigo de saida e 0 quando nao ha erros e 1 quando ha.
+
+O modo `--scan` mostra os tokens reconhecidos pelo analisador lexico:
 
 ```sh
-./cminus --scan testes/mdc.cm
+./cminus --scan testes/validos/mdc.cm
 ```
 
 ## Testes
 
-- Programas validos: `mdc.cm`, `sort.cm`, `lexer-parser.cm` (todos os
-  operadores), `control-flow.cm` (fluxo de controle e vetores) e
-  `escopos.cm` (sombreamento e blocos aninhados).
-- Erros lexicos: `erros.cm`. Erros sintaticos: `syntax-error.cm`.
-- Erros semanticos: `semantico.cm` (um erro de cada tipo, comentado linha a
-  linha), `sem-main.cm` e `main-fora-de-ordem.cm`. O `make teste` compara os
-  erros acusados com os arquivos `.esperado` de cada um.
+A pasta `testes/` tem um programa para cada tipo de erro que o compilador
+acusa (lexico, sintatico e semantico) e programas validos. Cada programa vem
+com o arquivo `.saida`, que guarda tudo o que o compilador imprime para ele.
+O mapa completo, com as mensagens de cada teste, esta em
+[`testes/README.md`](testes/README.md).
+
+## Entrega
+
+```sh
+make entrega
+```
+
+Gera `../compilador-cminus.zip` com todos os arquivos do repositorio
+(fontes, Makefile, testes e documentacao), sem o executavel, na versao do
+ultimo commit.

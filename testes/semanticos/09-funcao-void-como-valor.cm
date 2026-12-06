@@ -1,0 +1,25 @@
+/* ERRO SEMANTICO: uma funcao void nao devolve valor, entao a sua chamada
+   so pode ser usada como comando, nunca onde se espera um int. */
+int v[5];
+
+void nada(void)
+{
+    return;
+}
+
+int f(void)
+{
+    return nada();       /* ERRO: retorno */
+}
+
+void main(void)
+{
+    int x;
+    nada();              /* valido: chamada como comando */
+    x = nada();          /* ERRO: atribuicao */
+    x = 1 + nada();      /* ERRO: operacao */
+    if (nada()) x = 1;   /* ERRO: condicao do if */
+    while (nada()) x = 1;/* ERRO: condicao do while */
+    x = v[nada()];       /* ERRO: indice de vetor */
+    output(nada());      /* ERRO: argumento */
+}

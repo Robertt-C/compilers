@@ -1,0 +1,8 @@
+/* ERRO SINTATICO: parenteses desbalanceados. O parser esperava ')' e
+   encontrou ';'. */
+void main(void)
+{
+    int x;
+    x = (1 + 2;          /* ERRO: falta ')' */
+    output(x);
+}

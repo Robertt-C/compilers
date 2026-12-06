@@ -1,0 +1,8 @@
+/* ERRO SEMANTICO: chamada de funcao que nao foi declarada. As funcoes
+   input() e output() sao predefinidas e nao precisam de declaracao. */
+void main(void)
+{
+    int x;
+    x = input();
+    output(quadrado(x)); /* ERRO: quadrado nao foi declarada */
+}

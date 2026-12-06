@@ -1,0 +1,13 @@
+/* ERRO SEMANTICO: so vetores podem ser indexados com [ ]. */
+int f(int n)
+{
+    return n[0];         /* ERRO: n e parametro simples */
+}
+
+void main(void)
+{
+    int x;
+    x = 1;
+    x = x[2];            /* ERRO: x e variavel simples */
+    x = f[1];            /* ERRO: f e funcao */
+}

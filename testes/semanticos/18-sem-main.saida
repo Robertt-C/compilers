@@ -1,0 +1,20 @@
+ERRO SEMÂNTICO: main LINHA: 6 (funcao main nao declarada)
+
+Arvore sintatica:
+  Declaracao de funcao: int dobro
+    Parametro: int n
+    Bloco
+      Return
+        Op: *
+          Id: n
+          Const: 2
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global        
+dobro          funcao        int   global         3
+n              parametro     int   dobro          3 5
+
+1 erro(s) semantico(s) encontrado(s).

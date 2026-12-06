@@ -1,0 +1,15 @@
+/* ERRO SEMANTICO: o numero de argumentos de uma chamada deve ser igual ao
+   numero de parametros da funcao. */
+int soma(int a, int b)
+{
+    return a + b;
+}
+
+void main(void)
+{
+    int x;
+    x = soma(1);         /* ERRO: falta argumento */
+    x = soma(1, 2, 3);   /* ERRO: argumento a mais */
+    x = input(7);        /* ERRO: input nao recebe argumentos */
+    output();            /* ERRO: output recebe um argumento */
+}

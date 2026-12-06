@@ -1,0 +1,26 @@
+ERRO SEMÂNTICO: contador LINHA: 4 ('contador' ja foi declarado no escopo global)
+ERRO SEMÂNTICO: valor LINHA: 11 ('valor' ja foi declarado no escopo global)
+
+Arvore sintatica:
+  Declaracao de variavel: int contador
+  Declaracao de variavel: int contador
+  Declaracao de funcao: int valor
+    Bloco
+      Return
+        Const: 1
+  Declaracao de variavel: int valor
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: output
+        Chamada: valor
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         15
+contador       variavel      int   global         3
+valor          funcao        int   global         6 15
+main           funcao        void  global         13
+
+2 erro(s) semantico(s) encontrado(s).

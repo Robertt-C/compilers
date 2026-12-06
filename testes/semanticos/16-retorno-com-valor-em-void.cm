@@ -1,0 +1,12 @@
+/* ERRO SEMANTICO: funcao void nao pode retornar valor. */
+void mostra(int n)
+{
+    output(n);
+    return n;            /* ERRO */
+}
+
+void main(void)
+{
+    mostra(3);
+    return 0;            /* ERRO: main tambem e void */
+}

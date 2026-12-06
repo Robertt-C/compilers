@@ -1,0 +1,7 @@
+/* ERRO SINTATICO: a condicao do if (e do while) fica entre parenteses. */
+void main(void)
+{
+    int x;
+    x = input();
+    if x > 0 output(x);  /* ERRO: falta '(' */
+}
