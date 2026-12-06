@@ -1953,6 +1953,9 @@ int getToken(void)
 
     token = yylex();
 
+    /* posicao do token para o parser (@n nas acoes do bison) */
+    yylloc.first_line = yylloc.last_line = lineno;
+
     if (token == ERROR) {
         strncpy(tokenString, lexemaErro, MAXTOKENLEN);
         tokenString[MAXTOKENLEN] = '\0';

@@ -45,7 +45,7 @@
 extern int yydebug;
 #endif
 /* "%code requires" blocks.  */
-#line 28 "parser.y"
+#line 40 "parser.y"
 
 #include "globals.h"
 
@@ -54,14 +54,11 @@ typedef struct {
     int line;
 } Identifier;
 
-enum {
-    TYPE_INT,
-    TYPE_VOID
-};
+/* analisa o programa e devolve a arvore em *tree; retorna 0 se nao houve
+ * erro lexico nem sintatico                                               */
+int parseProgram(TreeNode **tree);
 
-int parseProgram(void);
-
-#line 65 "parser.h"
+#line 62 "parser.h"
 
 /* Token kinds.  */
 #ifndef YYTOKENTYPE
@@ -109,13 +106,15 @@ int parseProgram(void);
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 44 "parser.y"
+#line 53 "parser.y"
 
     Identifier identifier;
     int number;
-    int type;
+    int op;
+    ExpType type;
+    TreeNode *node;
 
-#line 119 "parser.h"
+#line 118 "parser.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
@@ -123,9 +122,23 @@ typedef union YYSTYPE YYSTYPE;
 # define YYSTYPE_IS_DECLARED 1
 #endif
 
+/* Location type.  */
+#if ! defined YYLTYPE && ! defined YYLTYPE_IS_DECLARED
+typedef struct YYLTYPE YYLTYPE;
+struct YYLTYPE
+{
+  int first_line;
+  int first_column;
+  int last_line;
+  int last_column;
+};
+# define YYLTYPE_IS_DECLARED 1
+# define YYLTYPE_IS_TRIVIAL 1
+#endif
+
 
 extern YYSTYPE yylval;
-
+extern YYLTYPE yylloc;
 
 int yyparse (void);
 

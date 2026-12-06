@@ -1,7 +1,8 @@
 /* ===========================================================================
  * main.c - programa principal do compilador C-
  *
- * O parser reconhece a gramatica C- gerada pelo Bison.
+ * O parser reconhece a gramatica C- gerada pelo Bison e constroi a arvore
+ * sintatica, que e impressa junto com a tabela de simbolos.
  * A opcao --scan preserva o rastreio do scanner.
  *
  * Uso: ./cminus programa.cm
@@ -11,6 +12,7 @@
 #include "parser.h"
 #include "scan.h"
 #include "symtab.h"
+#include "util.h"
 
 /* variaveis globais declaradas em globals.h */
 FILE *source;
@@ -93,11 +95,17 @@ int main(int argc, char *argv[])
                 free(yylval.identifier.name);
         } while (token != ENDFILE);
     } else {
-        parseError = parseProgram();
+        TreeNode *syntaxTree = NULL;
+
+        parseError = parseProgram(&syntaxTree);
         if (parseError == 0) {
             printf("Programa valido.\n");
+            printf("\nArvore sintatica:\n");
+            printTree(stdout, syntaxTree);
+            printf("\nTabela de simbolos:\n");
             printSymTab(stdout);
         }
+        freeTree(syntaxTree);
     }
 
     fclose(source);

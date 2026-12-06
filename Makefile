@@ -6,26 +6,31 @@
 CC     = gcc
 CFLAGS = -Wall
 
-cminus: main.o parser.o lex.yy.o symtab.o
-	$(CC) $(CFLAGS) -o cminus main.o parser.o lex.yy.o symtab.o
+OBJS   = main.o parser.o lex.yy.o symtab.o util.o
+
+cminus: $(OBJS)
+	$(CC) $(CFLAGS) -o cminus $(OBJS)
 
 lex.yy.c: cminus.l
 	flex cminus.l
 
-lex.yy.o: lex.yy.c globals.h scan.h
+lex.yy.o: lex.yy.c globals.h scan.h parser.h
 	$(CC) $(CFLAGS) -c lex.yy.c
 
-main.o: main.c globals.h scan.h parser.h symtab.h
+main.o: main.c globals.h scan.h parser.h symtab.h util.h
 	$(CC) $(CFLAGS) -c main.c
 
 parser.c parser.h: parser.y
 	bison -d -o parser.c parser.y
 
-parser.o: parser.c parser.h globals.h scan.h symtab.h
+parser.o: parser.c parser.h globals.h scan.h symtab.h util.h
 	$(CC) $(CFLAGS) -c parser.c
 
 symtab.o: symtab.c symtab.h
 	$(CC) $(CFLAGS) -c symtab.c
+
+util.o: util.c util.h globals.h parser.h
+	$(CC) $(CFLAGS) -c util.c
 
 teste: cminus
 	./cminus testes/mdc.cm
