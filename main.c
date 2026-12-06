@@ -1,20 +1,25 @@
 /* ===========================================================================
  * main.c - programa principal do compilador C-
  *
- * O parser reconhece a gramatica C- gerada pelo Bison.
+ * Fases: analise lexica e sintatica (parser Bison, que constroi a arvore
+ * sintatica) e, se nao houver erro nelas, analise semantica (analyze.c).
+ * No fim sao impressos os erros semanticos, a arvore e a tabela de simbolos.
  * A opcao --scan preserva o rastreio do scanner.
  *
  * Uso: ./cminus programa.cm
  * ===========================================================================
  */
 #include "globals.h"
+#include "analyze.h"
 #include "parser.h"
 #include "scan.h"
 #include "symtab.h"
+#include "util.h"
 
 /* variaveis globais declaradas em globals.h */
 FILE *source;
 int   lineno = 1;
+int   endLine = 1;
 
 /* nome de cada token, para o rastreio do scanner */
 static const char *nomeToken(int t)
@@ -93,11 +98,31 @@ int main(int argc, char *argv[])
                 free(yylval.identifier.name);
         } while (token != ENDFILE);
     } else {
-        parseError = parseProgram();
+        TreeNode *syntaxTree = NULL;
+
+        parseError = parseProgram(&syntaxTree);
         if (parseError == 0) {
-            printf("Programa valido.\n");
+            int semanticErrors;
+
+            buildSymtab(syntaxTree);
+            typeCheck(syntaxTree);
+            semanticErrors = reportSemanticErrors(stdout);
+
+            printf("\nArvore sintatica:\n");
+            printTree(stdout, syntaxTree);
+            printf("\nTabela de simbolos:\n");
             printSymTab(stdout);
+
+            if (semanticErrors > 0) {
+                printf("\n%d erro(s) semantico(s) encontrado(s).\n",
+                       semanticErrors);
+                parseError = 1;
+            } else {
+                printf("\nPrograma valido: nenhum erro encontrado.\n");
+            }
+            freeAnalysis();
         }
+        freeTree(syntaxTree);
     }
 
     fclose(source);

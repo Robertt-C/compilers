@@ -1,0 +1,19 @@
+/* Escopos validos: nenhum erro semantico deve ser acusado. */
+int x;
+
+int f(int x)              /* o parametro x esconde o x global */
+{
+    { int t; t = x; }
+    { int t; t = x + 1;   /* outro t, em um bloco irmao */
+      x = t; }
+    if (x < 0) main();    /* main pode ser chamada antes de declarada */
+    return x;
+}
+
+void main(void)
+{
+    int y;                /* local de main */
+    y = input();
+    x = f(y);             /* x global */
+    output(x);
+}
