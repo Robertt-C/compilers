@@ -1,0 +1,5 @@
+/* ERRO: o programa nao declara void main(void) */
+int dobro(int n)
+{
+    return n * 2;
+}

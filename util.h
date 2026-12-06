@@ -12,6 +12,9 @@ TreeNode *newStmtNode(StmtKind kind, int line);
 TreeNode *newExpNode(ExpKind kind, int line);
 TreeNode *newDeclNode(DeclKind kind, ExpType type, int line);
 
+/* copia uma string para memoria nova */
+char *copyString(const char *s);
+
 /* liga 'next' ao fim da lista de irmaos 'list' e devolve o inicio da lista */
 TreeNode *appendSibling(TreeNode *list, TreeNode *next);
 

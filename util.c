@@ -24,7 +24,25 @@ static TreeNode *newNode(NodeKind nodekind, int line)
     t->nodekind = nodekind;
     t->attr.name = NULL;
     t->type = Void;
+    t->decl = NULL;
     return t;
+}
+
+char *copyString(const char *s)
+{
+    size_t length;
+    char *copy;
+
+    if (s == NULL)
+        return NULL;
+    length = strlen(s) + 1;
+    copy = malloc(length);
+    if (copy == NULL) {
+        perror("malloc");
+        exit(EXIT_FAILURE);
+    }
+    memcpy(copy, s, length);
+    return copy;
 }
 
 TreeNode *newStmtNode(StmtKind kind, int line)

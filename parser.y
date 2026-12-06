@@ -4,27 +4,14 @@
 
 #include "globals.h"
 #include "scan.h"
-#include "symtab.h"
 #include "util.h"
 
 void yyerror(const char *message);
 
 #define yylex getToken
 
-static const char *currentScope = "global";
 static int parseHadError;
 static TreeNode *savedTree;   /* raiz da arvore, devolvida por parseProgram */
-
-static void recordSymbol(const Identifier *identifier, ExpType type,
-                         int isArray, int isFunction, const char *scope)
-{
-    char typeName[32];
-    const char *baseType = type == Integer ? "int" : "void";
-
-    snprintf(typeName, sizeof(typeName), "%s%s%s", baseType,
-             isArray ? "[]" : "", isFunction ? " function" : "");
-    st_insert(identifier->name, typeName, scope, identifier->line);
-}
 
 /* cria um no de operacao binaria: a op b */
 static TreeNode *newOpNode(int op, TreeNode *a, TreeNode *b, int line)
@@ -90,7 +77,7 @@ int parseProgram(TreeNode **tree);
 %%
 
 programa:
-    declaracao_lista { savedTree = $1; }
+    declaracao_lista { savedTree = $1; endLine = @1.last_line; }
     ;
 
 declaracao_lista:
@@ -112,13 +99,11 @@ id:
 var_declaracao:
     tipo_especificador id SEMI
     {
-        recordSymbol(&$2, $1, 0, 0, currentScope);
         $$ = newDeclNode(VarK, $1, $2.line);
         $$->attr.name = $2.name;
     }
     | tipo_especificador id LBRACKET expressao RBRACKET SEMI
     {
-        recordSymbol(&$2, $1, 1, 0, currentScope);
         $$ = newDeclNode(ArrVarK, $1, $2.line);
         $$->attr.name = $2.name;
         $$->child[0] = $4;
@@ -131,18 +116,12 @@ tipo_especificador:
     ;
 
 fun_declaracao:
-    tipo_especificador id
+    tipo_especificador id LPAREN params RPAREN composto_decl
     {
-        recordSymbol(&$2, $1, 0, 1, "global");
-        currentScope = $2.name;
-    }
-    LPAREN params RPAREN composto_decl
-    {
-        currentScope = "global";
         $$ = newDeclNode(FunK, $1, $2.line);
         $$->attr.name = $2.name;
-        $$->child[0] = $5;
-        $$->child[1] = $7;
+        $$->child[0] = $4;
+        $$->child[1] = $6;
     }
     ;
 
@@ -159,13 +138,11 @@ param_lista:
 param:
     tipo_especificador id
     {
-        recordSymbol(&$2, $1, 0, 0, currentScope);
         $$ = newDeclNode(ParamK, $1, $2.line);
         $$->attr.name = $2.name;
     }
     | tipo_especificador id LBRACKET RBRACKET
     {
-        recordSymbol(&$2, $1, 1, 0, currentScope);
         $$ = newDeclNode(ArrParamK, $1, $2.line);
         $$->attr.name = $2.name;
     }
@@ -358,5 +335,5 @@ void yyerror(const char *message)
     if (yychar == ERROR)
         return;
 
-    fprintf(stderr, "ERRO SINTÁTICO: %s LINHA: %d\n", tokenString, lineno);
+    printf("ERRO SINTÁTICO: %s LINHA: %d\n", tokenString, lineno);
 }

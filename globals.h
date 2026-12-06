@@ -11,6 +11,7 @@
 
 extern FILE *source;   /* arquivo com o programa C- sendo compilado */
 extern int   lineno;   /* linha atual do arquivo fonte              */
+extern int   endLine;  /* linha do ultimo token do programa         */
 
 /* ===========================================================================
  * Arvore sintatica (mesma ideia do TINY, adaptada para o C-)
@@ -71,6 +72,8 @@ typedef struct treeNode {
         char *name;   /* identificadores, chamadas, decls */
     } attr;
     ExpType type;     /* DeclK: tipo declarado; ExpK: tipo calculado */
+    struct treeNode *decl;  /* IdK, ArrIdK, CallK: declaracao a que o nome
+                               se refere (preenchido pelo analisador)      */
 } TreeNode;
 
 #endif

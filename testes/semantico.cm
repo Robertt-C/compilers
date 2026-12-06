@@ -1,0 +1,45 @@
+/* Erros semanticos: cada linha marcada com ERRO deve ser acusada.
+   A saida esperada esta em testes/semantico.esperado. */
+int g;
+int g;                    /* ERRO: g ja declarada no escopo global */
+void v;                   /* ERRO: variavel declarada como void */
+int vet[5];
+
+void proc(void)
+{
+    return 1;             /* ERRO: funcao void retornando valor */
+}
+
+int soma(int a, int b)
+{
+    int a;                /* ERRO: a ja declarado (escopo dos parametros) */
+    return;               /* ERRO: funcao int sem valor de retorno */
+}
+
+int usaVetor(int w[])
+{
+    return w[0];
+}
+
+void main(void)
+{
+    int x;
+    x = naoExiste;        /* ERRO: variavel nao declarada */
+    x = fantasma(1);      /* ERRO: funcao nao declarada */
+    x = proc();           /* ERRO: valor de funcao void em atribuicao */
+    x = x + proc();       /* ERRO: valor de funcao void em expressao */
+    vet = 3;              /* ERRO: atribuicao a vetor sem indice */
+    x = vet + 1;          /* ERRO: vetor sem indice em expressao */
+    x = x[2];             /* ERRO: x nao e vetor */
+    x = soma(1);          /* ERRO: numero de argumentos menor */
+    x = soma(1, 2, 3);    /* ERRO: numero de argumentos maior */
+    x = usaVetor(x);      /* ERRO: argumento deve ser vetor */
+    x = soma(vet, 1);     /* ERRO: vetor passado para parametro int */
+    x = g();              /* ERRO: g nao e funcao */
+    soma = 2;             /* ERRO: funcao usada como variavel */
+    if (proc()) x = 1;    /* ERRO: condicao do if sem valor */
+    while (vet) x = 1;    /* ERRO: condicao do while e vetor */
+    x = vet[proc()];      /* ERRO: indice de vetor sem valor */
+    output(input());      /* valido */
+    x = usaVetor(vet);    /* valido */
+}

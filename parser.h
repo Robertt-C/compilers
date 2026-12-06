@@ -45,7 +45,7 @@
 extern int yydebug;
 #endif
 /* "%code requires" blocks.  */
-#line 40 "parser.y"
+#line 27 "parser.y"
 
 #include "globals.h"
 
@@ -106,7 +106,7 @@ int parseProgram(TreeNode **tree);
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 53 "parser.y"
+#line 40 "parser.y"
 
     Identifier identifier;
     int number;
