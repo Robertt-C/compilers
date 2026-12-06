@@ -1,0 +1,10 @@
+/* ERRO SINTATICO: so parametros podem ser vetores sem tamanho (int a[]).
+   Uma variavel vetor precisa do tamanho entre os colchetes. Dentro das
+   declaracoes locais o parser so consegue se recuperar no nivel global,
+   entao o comando e a '}' seguintes tambem sao acusados (erros em
+   cascata). */
+void main(void)
+{
+    int v[];             /* ERRO: falta o tamanho */
+    output(1);
+}

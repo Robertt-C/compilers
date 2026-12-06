@@ -1,0 +1,31 @@
+ERRO SEMÂNTICO: nada LINHA: 3 (variavel 'nada' declarada como void)
+ERRO SEMÂNTICO: lista LINHA: 4 (variavel 'lista' declarada como void)
+ERRO SEMÂNTICO: p LINHA: 6 (variavel 'p' declarada como void)
+
+Arvore sintatica:
+  Declaracao de variavel: void nada
+  Declaracao de vetor: void lista[]
+    Const: 10
+  Declaracao de funcao: int f
+    Parametro: void p
+    Bloco
+      Return
+        Const: 1
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: output
+        Chamada: f
+          Const: 1
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         13
+nada           variavel      void  global         3
+lista          vetor         void  global         4
+f              funcao        int   global         6 13
+p              parametro     void  f              6
+main           funcao        void  global         11
+
+3 erro(s) semantico(s) encontrado(s).

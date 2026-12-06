@@ -1,6 +1,8 @@
 # Makefile do compilador C-
 #   make         compila
-#   make teste   roda os programas de teste e confere os erros semanticos
+#   make teste   compila os programas de testes/ e confere as saidas
+#   make saidas  regera os arquivos .saida dos testes
+#   make entrega gera o .zip para o Moodle (versao do ultimo commit)
 #   make clean   apaga os arquivos gerados
 
 CC     = gcc
@@ -35,29 +37,60 @@ util.o: util.c util.h globals.h parser.h
 analyze.o: analyze.c analyze.h globals.h symtab.h util.h
 	$(CC) $(CFLAGS) -c analyze.c
 
-# programas com erros semanticos: a saida deve conter exatamente as linhas
-# de erro de testes/<nome>.esperado (--strip-trailing-cr ignora o fim de
-# linha CRLF que o Git do Windows grava nesses arquivos)
-ERROS_SEMANTICOS = semantico sem-main main-fora-de-ordem
+# ---------------------------------------------------------------------------
+# Testes (pasta testes/, documentada em testes/README.md)
+#
+# Ao lado de cada programa testes/<pasta>/<nome>.cm fica <nome>.saida, com
+# tudo o que o compilador imprime para ele. 'make teste' compila cada
+# programa e compara o resultado com o .saida. Os de testes/validos devem
+# compilar sem erros (codigo de saida 0); os das demais pastas devem
+# terminar com erro (codigo 1). --strip-trailing-cr ignora o fim de linha
+# CRLF que o Git do Windows grava nos arquivos .saida.
+# ---------------------------------------------------------------------------
+VALIDOS   = $(wildcard testes/validos/*.cm)
+COM_ERROS = $(wildcard testes/lexicos/*.cm testes/sintaticos/*.cm \
+                       testes/semanticos/*.cm)
 
 teste: cminus
-	./cminus testes/mdc.cm
-	./cminus testes/sort.cm
-	./cminus testes/lexer-parser.cm
-	./cminus testes/control-flow.cm
-	./cminus testes/escopos.cm
-	@! ./cminus testes/syntax-error.cm >/dev/null 2>&1
-	@for t in $(ERROS_SEMANTICOS); do \
-	    ./cminus testes/$$t.cm | grep '^ERRO' \
-	        | diff --strip-trailing-cr testes/$$t.esperado - || exit 1; \
-	    echo "ok: erros semanticos de testes/$$t.cm"; \
+	@falhas=0; saida=$$(mktemp); \
+	for f in $(VALIDOS) $(COM_ERROS); do \
+	    ./cminus $$f > $$saida 2>&1; status=$$?; \
+	    case $$f in testes/validos/*) esperado=0 ;; *) esperado=1 ;; esac; \
+	    if [ $$status -ne $$esperado ]; then \
+	        echo "FALHOU: $$f (codigo de saida $$status)"; \
+	        falhas=$$((falhas + 1)); \
+	    elif ! diff --strip-trailing-cr $${f%.cm}.saida $$saida > /dev/null; then \
+	        echo "FALHOU: $$f (saida diferente de $${f%.cm}.saida)"; \
+	        falhas=$$((falhas + 1)); \
+	    else \
+	        echo "ok: $$f"; \
+	    fi; \
+	done; \
+	rm -f $$saida; \
+	echo; echo "$$falhas teste(s) com falha"; \
+	[ $$falhas -eq 0 ]
+
+# regera os arquivos .saida com o compilador atual (depois de mudar o
+# compilador, confira as novas saidas antes de fazer commit)
+saidas: cminus
+	@for f in $(VALIDOS) $(COM_ERROS); do \
+	    ./cminus $$f > $${f%.cm}.saida 2>&1; \
+	    echo "gerado: $${f%.cm}.saida"; \
 	done
-	./cminus --scan testes/mdc.cm
-	./cminus --scan testes/sort.cm
-	./cminus --scan testes/lexer-parser.cm
-	./cminus --scan testes/erros.cm
+
+# ---------------------------------------------------------------------------
+# Arquivo para o Moodle: todos os arquivos do repositorio (fontes, Makefile,
+# testes e documentacao), sem o executavel, na versao do ultimo commit.
+# ---------------------------------------------------------------------------
+ENTREGA = ../compilador-cminus.zip
+
+entrega:
+	rm -f $(ENTREGA)
+	git archive --format=zip --prefix=compilador-cminus/ -o $(ENTREGA) \
+	    HEAD -- . ':!cminus'
+	@echo "gerado: $(ENTREGA)"
 
 clean:
 	rm -f cminus *.o lex.yy.c
 
-.PHONY: teste clean
+.PHONY: teste saidas entrega clean

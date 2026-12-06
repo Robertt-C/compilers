@@ -1,5 +1,5 @@
-/* Erros semanticos: cada linha marcada com ERRO deve ser acusada.
-   A saida esperada esta em testes/semantico.esperado. */
+/* ERRO SEMANTICO: um exemplo de cada erro no mesmo programa; cada linha
+   marcada com ERRO deve ser acusada (saida em 00-todos-os-erros.saida). */
 int g;
 int g;                    /* ERRO: g ja declarada no escopo global */
 void v;                   /* ERRO: variavel declarada como void */

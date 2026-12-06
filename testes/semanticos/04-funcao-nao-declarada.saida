@@ -1,0 +1,22 @@
+ERRO SEMÂNTICO: quadrado LINHA: 7 (funcao 'quadrado' nao declarada)
+
+Arvore sintatica:
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Chamada: input
+      Chamada: output
+        Chamada: quadrado
+          Id: x
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global         6
+output         funcao        void  global         7
+main           funcao        void  global         3
+x              variavel      int   main           5 6 7
+
+1 erro(s) semantico(s) encontrado(s).

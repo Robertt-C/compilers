@@ -1,0 +1,13 @@
+/* ERRO LEXICO: varios caracteres que nao existem em C-. Cada um e acusado
+   com a sua linha, e a compilacao continua ate o fim do arquivo. */
+void main(void)
+{
+    int x;
+    x = 1 # 2;           /* ERRO: '#' */
+    x = 1 & 2;           /* ERRO: '&' */
+    x = 1 | 2;           /* ERRO: '|' */
+    x = 1.5;             /* ERRO: '.' (C- so tem numeros inteiros) */
+    x = 7 % 2;           /* ERRO: '%' */
+    x = 1;
+    output(x);
+}

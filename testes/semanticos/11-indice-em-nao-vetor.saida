@@ -1,0 +1,37 @@
+ERRO SEMÂNTICO: n LINHA: 4 ('n' nao e um vetor)
+ERRO SEMÂNTICO: x LINHA: 11 ('x' nao e um vetor)
+ERRO SEMÂNTICO: f LINHA: 12 (funcao 'f' usada como vetor)
+
+Arvore sintatica:
+  Declaracao de funcao: int f
+    Parametro: int n
+    Bloco
+      Return
+        Vetor: n
+          Const: 0
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Const: 1
+      Atribuicao: =
+        Id: x
+        Vetor: x
+          Const: 2
+      Atribuicao: =
+        Id: x
+        Vetor: f
+          Const: 1
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global        
+f              funcao        int   global         2 12
+n              parametro     int   f              2 4
+main           funcao        void  global         7
+x              variavel      int   main           9 10 11 11 12
+
+3 erro(s) semantico(s) encontrado(s).

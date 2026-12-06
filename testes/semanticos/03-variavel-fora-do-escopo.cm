@@ -1,0 +1,22 @@
+/* ERRO SEMANTICO: uma variavel so existe no escopo em que foi declarada:
+   a local de um bloco { } so dentro dele, e a local de uma funcao so
+   dentro dessa funcao. */
+int f(void)
+{
+    int local;
+    local = 1;
+    return local;
+}
+
+void main(void)
+{
+    int x;
+    x = input();
+    if (x > 0) {
+        int dobro;
+        dobro = x * 2;
+        output(dobro);
+    }
+    output(dobro);       /* ERRO: dobro so existe no bloco do if */
+    output(local);       /* ERRO: local so existe na funcao f */
+}

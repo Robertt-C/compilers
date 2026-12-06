@@ -1,7 +1,0 @@
-/* ERRO: main deve ser a ultima declaracao do programa */
-void main(void)
-{
-    output(1);
-}
-
-int depois;

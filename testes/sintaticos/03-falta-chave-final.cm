@@ -1,0 +1,7 @@
+/* ERRO SINTATICO: falta a '}' que fecha a funcao main. O arquivo acaba
+   (EOF) antes do fim do bloco; o erro e acusado na linha do ultimo token. */
+void main(void)
+{
+    int x;
+    x = input();
+    output(x);           /* ERRO: o arquivo termina sem '}' */

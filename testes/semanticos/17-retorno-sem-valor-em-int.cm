@@ -1,0 +1,12 @@
+/* ERRO SEMANTICO: em funcao int, todo 'return' deve devolver um valor. */
+int quadrado(int n)
+{
+    if (n < 0)
+        return;          /* ERRO */
+    return n * n;
+}
+
+void main(void)
+{
+    output(quadrado(4));
+}

@@ -121,6 +121,10 @@ int main(int argc, char *argv[])
                 printf("\nPrograma valido: nenhum erro encontrado.\n");
             }
             freeAnalysis();
+        } else {
+            printf("\nCompilacao interrompida por erro(s) lexico(s) ou "
+                   "sintatico(s): a analise semantica, a arvore e a tabela "
+                   "de simbolos nao sao geradas.\n");
         }
         freeTree(syntaxTree);
     }

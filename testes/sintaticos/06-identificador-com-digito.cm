@@ -1,0 +1,10 @@
+/* ERRO SINTATICO: em C- um ID so tem letras (ID = letra letra*). Assim
+   'x1' vira dois tokens, o ID 'x' e o NUM '1', e o parser nao espera um
+   numero depois do nome da variavel. Dentro das declaracoes locais o
+   parser so consegue se recuperar no nivel global, entao o comando e a
+   '}' seguintes tambem sao acusados (erros em cascata). */
+void main(void)
+{
+    int x1;              /* ERRO: 'x1' = ID 'x' + NUM '1' */
+    output(1);
+}

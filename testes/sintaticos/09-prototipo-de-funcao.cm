@@ -1,0 +1,8 @@
+/* ERRO SINTATICO: C- nao tem prototipos; toda funcao e declarada junto com
+   o seu corpo { ... }. */
+int dobro(int n);        /* ERRO: falta o corpo da funcao */
+
+void main(void)
+{
+    output(2);
+}

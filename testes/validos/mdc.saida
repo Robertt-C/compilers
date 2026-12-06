@@ -1,0 +1,50 @@
+
+Arvore sintatica:
+  Declaracao de funcao: int gcd
+    Parametro: int u
+    Parametro: int v
+    Bloco
+      If
+        Op: ==
+          Id: v
+          Const: 0
+        Return
+          Id: u
+        Return
+          Chamada: gcd
+            Id: v
+            Op: -
+              Id: u
+              Op: *
+                Op: /
+                  Id: u
+                  Id: v
+                Id: v
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Declaracao de variavel: int y
+      Atribuicao: =
+        Id: x
+        Chamada: input
+      Atribuicao: =
+        Id: y
+        Chamada: input
+      Chamada: output
+        Chamada: gcd
+          Id: x
+          Id: y
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global         12 12
+output         funcao        void  global         13
+gcd            funcao        int   global         4 6 13
+u              parametro     int   gcd            4 5 6 6
+v              parametro     int   gcd            4 5 6 6 6
+main           funcao        void  global         10
+x              variavel      int   main           11 12 13
+y              variavel      int   main           11 12 13
+
+Programa valido: nenhum erro encontrado.

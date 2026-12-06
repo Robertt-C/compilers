@@ -1,0 +1,10 @@
+/* ERRO SEMANTICO: so funcoes podem ser chamadas com ( ). */
+int v[2];
+
+void main(void)
+{
+    int x;
+    x = 1;
+    x = x(2);            /* ERRO: x e variavel */
+    x = v();             /* ERRO: v e vetor */
+}

@@ -1,0 +1,28 @@
+ERRO SEMÂNTICO: mostra LINHA: 5 (funcao void 'mostra' nao pode retornar valor)
+ERRO SEMÂNTICO: main LINHA: 11 (funcao void 'main' nao pode retornar valor)
+
+Arvore sintatica:
+  Declaracao de funcao: void mostra
+    Parametro: int n
+    Bloco
+      Chamada: output
+        Id: n
+      Return
+        Id: n
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: mostra
+        Const: 3
+      Return
+        Const: 0
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         4
+mostra         funcao        void  global         2 10
+n              parametro     int   mostra         2 4 5
+main           funcao        void  global         8
+
+2 erro(s) semantico(s) encontrado(s).

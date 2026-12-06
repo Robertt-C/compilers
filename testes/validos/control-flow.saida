@@ -1,0 +1,90 @@
+
+Arvore sintatica:
+  Declaracao de funcao: int sum
+    Parametro vetor: int values[]
+    Parametro: int count
+    Bloco
+      Declaracao de variavel: int index
+      Declaracao de variavel: int total
+      Atribuicao: =
+        Id: index
+        Const: 0
+      Atribuicao: =
+        Id: total
+        Const: 0
+      While
+        Op: <
+          Id: index
+          Id: count
+        Bloco
+          If
+            Op: !=
+              Vetor: values
+                Id: index
+              Const: 0
+            Bloco
+              Atribuicao: =
+                Id: total
+                Op: +
+                  Id: total
+                  Vetor: values
+                    Id: index
+            Bloco
+          Atribuicao: =
+            Id: index
+            Op: +
+              Id: index
+              Const: 1
+      Return
+        Id: total
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de vetor: int values[]
+        Const: 4
+      Declaracao de variavel: int result
+      Atribuicao: =
+        Vetor: values
+          Const: 0
+        Const: 4
+      Atribuicao: =
+        Vetor: values
+          Const: 1
+        Const: 0
+      Atribuicao: =
+        Vetor: values
+          Const: 2
+        Const: 7
+      Atribuicao: =
+        Vetor: values
+          Const: 3
+        Const: 1
+      Atribuicao: =
+        Id: result
+        Chamada: sum
+          Id: values
+          Const: 4
+      If
+        Op: >
+          Id: result
+          Const: 0
+        Chamada: output
+          Id: result
+        Chamada: output
+          Const: 0
+      Return
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         29 30
+sum            funcao        int   global         1 27
+values         param. vetor  int   sum            1 9 10
+count          parametro     int   sum            1 8
+index          variavel      int   sum            3 5 8 9 10 14 14
+total          variavel      int   sum            4 6 10 10 16
+main           funcao        void  global         19
+values         vetor         int   main           21 23 24 25 26 27
+result         variavel      int   main           22 27 29 29
+
+Programa valido: nenhum erro encontrado.

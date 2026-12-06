@@ -1,0 +1,14 @@
+/* ERRO SEMANTICO: 'void' so pode ser o tipo de retorno de uma funcao;
+   variaveis, vetores e parametros sao sempre int. */
+void nada;               /* ERRO: variavel void */
+void lista[10];          /* ERRO: vetor void */
+
+int f(void p)            /* ERRO: parametro void */
+{
+    return 1;
+}
+
+void main(void)
+{
+    output(f(1));
+}

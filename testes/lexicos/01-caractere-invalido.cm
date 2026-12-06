@@ -1,0 +1,8 @@
+/* ERRO LEXICO: caractere que nao pertence a linguagem C-.
+   O scanner acusa o '@' e o parser descarta o comando ate o ';'. */
+void main(void)
+{
+    int x;
+    x = 3 @ 4;           /* ERRO: '@' nao e simbolo de C- */
+    output(x);
+}

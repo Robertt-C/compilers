@@ -1,0 +1,18 @@
+ERRO SEMÂNTICO: main LINHA: 3 (main deve ser declarada como void main(void))
+
+Arvore sintatica:
+  Declaracao de funcao: int main
+    Parametro: int n
+    Bloco
+      Return
+        Id: n
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global        
+main           funcao        int   global         3
+n              parametro     int   main           3 5
+
+1 erro(s) semantico(s) encontrado(s).

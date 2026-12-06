@@ -1,0 +1,61 @@
+ERRO SEMÂNTICO: primeiro LINHA: 20 (argumento 1 de 'primeiro' deve ser um vetor)
+ERRO SEMÂNTICO: primeiro LINHA: 21 (argumento 1 de 'primeiro' deve ser um vetor)
+ERRO SEMÂNTICO: dobro LINHA: 22 (argumento 1 de 'dobro' deve ser int, nao vetor)
+ERRO SEMÂNTICO: output LINHA: 23 (argumento 1 de 'output' deve ser int, nao vetor)
+
+Arvore sintatica:
+  Declaracao de vetor: int v[]
+    Const: 4
+  Declaracao de funcao: int primeiro
+    Parametro vetor: int a[]
+    Bloco
+      Return
+        Vetor: a
+          Const: 0
+  Declaracao de funcao: int dobro
+    Parametro: int n
+    Bloco
+      Return
+        Op: *
+          Id: n
+          Const: 2
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Const: 1
+      Atribuicao: =
+        Id: x
+        Chamada: primeiro
+          Id: x
+      Atribuicao: =
+        Id: x
+        Chamada: primeiro
+          Vetor: v
+            Const: 1
+      Atribuicao: =
+        Id: x
+        Chamada: dobro
+          Id: v
+      Chamada: output
+        Id: v
+      Atribuicao: =
+        Id: x
+        Chamada: primeiro
+          Id: v
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         23
+v              vetor         int   global         4 21 22 23 24
+primeiro       funcao        int   global         6 20 21 24
+a              param. vetor  int   primeiro       6 8
+dobro          funcao        int   global         11 22
+n              parametro     int   dobro          11 13
+main           funcao        void  global         16
+x              variavel      int   main           18 19 20 20 21 22 24
+
+4 erro(s) semantico(s) encontrado(s).

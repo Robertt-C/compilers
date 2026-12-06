@@ -1,0 +1,23 @@
+ERRO SEMÂNTICO: input LINHA: 4 ('input' ja foi declarado no escopo global)
+ERRO SEMÂNTICO: output LINHA: 6 ('output' ja foi declarado no escopo global)
+
+Arvore sintatica:
+  Declaracao de variavel: int input
+  Declaracao de funcao: void output
+    Parametro: int x
+    Bloco
+      Return
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: output
+        Const: 1
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         13
+x              parametro     int   output         6
+main           funcao        void  global         11
+
+2 erro(s) semantico(s) encontrado(s).

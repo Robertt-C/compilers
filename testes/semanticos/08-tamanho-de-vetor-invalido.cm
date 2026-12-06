@@ -1,0 +1,13 @@
+/* ERRO SEMANTICO: o tamanho de um vetor deve ser um numero (NUM) maior que
+   zero; os indices validos vao de 0 ate NUM-1. */
+int zero[0];             /* ERRO: tamanho zero */
+
+void main(void)
+{
+    int n;
+    int v[n];            /* ERRO: tamanho nao e um numero */
+    int w[2 + 3];        /* ERRO: tamanho e uma expressao */
+    int ok[5];           /* valido */
+    n = 5;
+    ok[0] = n;
+}

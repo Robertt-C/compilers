@@ -1,0 +1,5 @@
+ERRO SINTÁTICO: ) LINHA: 5
+ERRO SINTÁTICO: } LINHA: 8
+ERRO SINTÁTICO: } LINHA: 13
+
+Compilacao interrompida por erro(s) lexico(s) ou sintatico(s): a analise semantica, a arvore e a tabela de simbolos nao sao geradas.

@@ -1,0 +1,7 @@
+/* ERRO SEMANTICO: uso de variavel que nao foi declarada. */
+void main(void)
+{
+    int x;
+    x = y + 1;           /* ERRO: y nao foi declarada */
+    output(x);
+}

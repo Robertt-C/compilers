@@ -1,0 +1,18 @@
+/* ERRO SEMANTICO: um vetor so aparece sem indice como argumento de um
+   parametro vetor (int a[]). Em qualquer outro uso precisa de indice. */
+int v[3];
+
+int primeiro(int a[])
+{
+    return a;            /* ERRO: retorno */
+}
+
+void main(void)
+{
+    int x;
+    x = v;               /* ERRO: atribuicao */
+    x = v + 1;           /* ERRO: operacao */
+    v = 1;               /* ERRO: vetor como alvo da atribuicao */
+    if (v) x = 1;        /* ERRO: condicao do if */
+    x = primeiro(v);     /* valido: argumento de parametro vetor */
+}

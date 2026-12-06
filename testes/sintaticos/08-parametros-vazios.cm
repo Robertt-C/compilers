@@ -1,0 +1,13 @@
+/* ERRO SINTATICO: funcao sem parametros e declarada com 'void' entre os
+   parenteses, f(void). Parenteses vazios nao fazem parte de C-.
+   A recuperacao de erro descarta tokens ate o proximo ';' e por isso
+   acusa tambem as '}' que fecham as duas funcoes (erros em cascata). */
+int f()                  /* ERRO: o correto e int f(void) */
+{
+    return 1;
+}
+
+void main(void)
+{
+    output(2);
+}

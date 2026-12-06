@@ -1,0 +1,25 @@
+/* ERRO SEMANTICO: nome repetido no mesmo escopo local. Os parametros e as
+   variaveis do corpo de uma funcao ficam no mesmo escopo. Ja repetir o
+   nome de uma global numa funcao e permitido: a local esconde a global. */
+int x;
+
+int f(int a, int a)      /* ERRO: parametro a repetido */
+{
+    int b;
+    int b;               /* ERRO: variavel b repetida */
+    b = 1;
+    return b;
+}
+
+int g(int n)
+{
+    int n;               /* ERRO: n ja e parametro de g */
+    int x;               /* valido: esconde o x global */
+    x = 2;
+    return x;
+}
+
+void main(void)
+{
+    output(f(1, 2) + g(3));
+}

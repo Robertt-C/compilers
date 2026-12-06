@@ -1,0 +1,10 @@
+/* ERRO LEXICO: comentario aberto e nunca fechado. O erro e acusado na
+   linha em que o comentario comeca. */
+void main(void)
+{
+    int x;
+    x = 1;
+    output(x);
+    /* ERRO: este comentario nao fecha
+    x = 2;
+}

@@ -1,0 +1,52 @@
+ERRO SEMÂNTICO: a LINHA: 6 ('a' ja foi declarado no escopo f)
+ERRO SEMÂNTICO: b LINHA: 9 ('b' ja foi declarado no escopo f)
+ERRO SEMÂNTICO: n LINHA: 16 ('n' ja foi declarado no escopo g)
+
+Arvore sintatica:
+  Declaracao de variavel: int x
+  Declaracao de funcao: int f
+    Parametro: int a
+    Parametro: int a
+    Bloco
+      Declaracao de variavel: int b
+      Declaracao de variavel: int b
+      Atribuicao: =
+        Id: b
+        Const: 1
+      Return
+        Id: b
+  Declaracao de funcao: int g
+    Parametro: int n
+    Bloco
+      Declaracao de variavel: int n
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Const: 2
+      Return
+        Id: x
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: output
+        Op: +
+          Chamada: f
+            Const: 1
+            Const: 2
+          Chamada: g
+            Const: 3
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         24
+x              variavel      int   global         4
+f              funcao        int   global         6 24
+a              parametro     int   f              6
+b              variavel      int   f              8 10 11
+g              funcao        int   global         14 24
+n              parametro     int   g              14
+x              variavel      int   g              17 18 19
+main           funcao        void  global         22
+
+3 erro(s) semantico(s) encontrado(s).

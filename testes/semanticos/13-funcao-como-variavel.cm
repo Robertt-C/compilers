@@ -1,0 +1,14 @@
+/* ERRO SEMANTICO: o nome de uma funcao sem ( ) nao e um valor nem pode
+   receber atribuicao. */
+int dobro(int n)
+{
+    return n * 2;
+}
+
+void main(void)
+{
+    int x;
+    x = dobro;           /* ERRO: usada como valor */
+    dobro = 4;           /* ERRO: alvo de atribuicao */
+    x = dobro + 1;       /* ERRO: usada em operacao */
+}

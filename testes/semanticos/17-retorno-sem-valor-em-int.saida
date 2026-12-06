@@ -1,0 +1,31 @@
+ERRO SEMÂNTICO: quadrado LINHA: 5 (funcao int 'quadrado' deve retornar um valor)
+
+Arvore sintatica:
+  Declaracao de funcao: int quadrado
+    Parametro: int n
+    Bloco
+      If
+        Op: <
+          Id: n
+          Const: 0
+        Return
+      Return
+        Op: *
+          Id: n
+          Id: n
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: output
+        Chamada: quadrado
+          Const: 4
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         11
+quadrado       funcao        int   global         2 11
+n              parametro     int   quadrado       2 4 6 6
+main           funcao        void  global         9
+
+1 erro(s) semantico(s) encontrado(s).

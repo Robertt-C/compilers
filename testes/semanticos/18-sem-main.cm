@@ -1,0 +1,6 @@
+/* ERRO SEMANTICO: o programa nao declara a funcao void main(void). O erro
+   e acusado na linha do ultimo token do programa. */
+int dobro(int n)
+{
+    return n * 2;
+}
