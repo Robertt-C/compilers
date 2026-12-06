@@ -456,8 +456,13 @@ static void checkNode(TreeNode *t)
         checkStmt(t);
         break;
     case DeclK:
-        if (isDecl(t, ArrVarK))
-            requireInt(t->child[0], "tamanho do vetor");
+        /* o tamanho de um vetor deve ser um NUM positivo (apendice A.2) */
+        if (isDecl(t, ArrVarK) &&
+            (t->child[0] == NULL || t->child[0]->nodekind != ExpK ||
+             t->child[0]->kind.exp != ConstK || t->child[0]->attr.val <= 0))
+            semanticError(t->attr.name, t->lineno,
+                          "tamanho do vetor '%s' deve ser um numero positivo",
+                          t->attr.name);
         break;
     }
 }

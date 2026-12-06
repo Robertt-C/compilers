@@ -30,6 +30,10 @@ As funcoes `input()` e `output()` sao predefinidas no escopo global, e `main`
 pode ser chamada antes de sua declaracao. A ultima declaracao do programa deve
 ser `void main(void)`.
 
+Limitacao conhecida: uma chamada a `main` feita antes da declaracao de `main`
+e aceita, mas a linha dessa chamada nao aparece na coluna "Linhas" da tabela
+de simbolos, porque `main` ainda nao tem entrada na tabela nesse ponto.
+
 ## Uso
 
 ```sh

@@ -335,5 +335,6 @@ void yyerror(const char *message)
     if (yychar == ERROR)
         return;
 
-    printf("ERRO SINTÁTICO: %s LINHA: %d\n", tokenString, lineno);
+    printf("ERRO SINTÁTICO: %s LINHA: %d\n", tokenString,
+           yychar == ENDFILE ? yylloc.first_line : lineno);
 }
