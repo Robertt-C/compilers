@@ -86,6 +86,7 @@ const char *typeName(ExpType type)
         case Integer:  return "int";
         case IntArray: return "int[]";
         case Void:     return "void";
+        case ErrorType: return "erro";
         default:       return "?";
     }
 }

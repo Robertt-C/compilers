@@ -1,0 +1,18 @@
+/* ERRO SEMANTICO: um nome com erro (nao declarado, funcao usada como valor
+   ou variavel chamada como funcao) e acusado uma vez so. O tipo dele fica
+   desconhecido e nao gera outros erros de tipo; aqui, nenhum "argumento 1
+   de 'primeiro' deve ser um vetor" e acusado. */
+int primeiro(int a[])
+{
+    return a[0];
+}
+
+void main(void)
+{
+    int x;
+    x = primeiro(y);          /* ERRO: so 'y' nao declarada */
+    x = primeiro(fantasma()); /* ERRO: so 'fantasma' nao declarada */
+    x = primeiro(primeiro);   /* ERRO: so 'primeiro' usada como variavel */
+    x = primeiro(x(1));       /* ERRO: so 'x' nao e uma funcao */
+    output(x);
+}

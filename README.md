@@ -22,23 +22,31 @@ feita.
      funcao e por bloco aninhado (tabelas encadeadas, livro do dragao 2.7.1),
      e acusa nomes nao declarados ou declarados duas vezes no mesmo escopo;
    - `typeCheck` (pos-ordem) calcula o tipo de cada expressao e confere
-     atribuicoes, operacoes, chamadas, indices, condicoes e retornos.
+     atribuicoes, operacoes, chamadas, indices, condicoes e retornos. Um
+     nome que ja gerou erro (nao declarado, por exemplo) recebe um tipo de
+     erro, aceito em qualquer contexto, para nao gerar erros em cascata.
 4. O compilador imprime os `ERRO SEMÂNTICO` em ordem de linha, a arvore
    sintatica e a tabela de simbolos (nome, categoria, tipo, escopo e linhas).
 
 As funcoes `input()` e `output()` sao predefinidas no escopo global, e `main`
-pode ser chamada antes de sua declaracao. A ultima declaracao do programa deve
-ser `void main(void)`.
+pode ser chamada antes de sua declaracao, como pede o enunciado ("com excecao
+das funcoes main(), input() e output()"). A ultima declaracao do programa
+deve ser `void main(void)`.
 
-Limitacao conhecida: uma chamada a `main` feita antes da declaracao de `main`
-e aceita, mas a linha dessa chamada nao aparece na coluna "Linhas" da tabela
-de simbolos, porque `main` ainda nao tem entrada na tabela nesse ponto.
+Limitacoes conhecidas:
+
+- uma chamada a `main` feita antes da declaracao de `main` e aceita, mas a
+  linha dessa chamada nao aparece na coluna "Linhas" da tabela de simbolos,
+  porque `main` ainda nao tem entrada na tabela nesse ponto;
+- uma funcao `int` precisa ter ao menos um `return`, mas nao se verifica se
+  todos os caminhos do corpo chegam a um `return` (isso exigiria analise de
+  fluxo de controle; o gcc tambem so avisa, com `-Wreturn-type`).
 
 ## Uso
 
 Requer `gcc` e `make`. O `flex` e o `bison` so sao necessarios se `cminus.l`
 ou `parser.y` forem alterados, pois `lex.yy.c`, `parser.c` e `parser.h` ja
-estao no repositorio.
+estao no repositorio (`make clean` apaga so o executavel e os `.o`).
 
 ```sh
 make                                  # compila o executavel cminus
@@ -57,7 +65,8 @@ Ao compilar um programa, o `cminus` imprime:
 
 O codigo de saida e 0 quando nao ha erros e 1 quando ha.
 
-O modo `--scan` mostra os tokens reconhecidos pelo analisador lexico:
+O modo `--scan` mostra os tokens reconhecidos pelo analisador lexico (codigo
+de saida 1 se houver erro lexico):
 
 ```sh
 ./cminus --scan testes/validos/mdc.cm

@@ -1,0 +1,18 @@
+/* ERRO SEMANTICO: funcao int sem nenhum comando return (apendice A.2:
+   funcoes que nao sao void devem retornar valores). O compilador exige ao
+   menos um return no corpo; ele nao verifica se todos os caminhos chegam a
+   um return, o que exigiria analise de fluxo de controle. */
+int dobro(int n)         /* ERRO: nenhum return */
+{
+    output(n * 2);
+}
+
+int positivo(int n)      /* nao acusado: tem return, mesmo que so no if */
+{
+    if (n > 0) return n;
+}
+
+void main(void)
+{
+    output(dobro(1) + positivo(2));
+}

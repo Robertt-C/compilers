@@ -51,8 +51,11 @@ typedef enum { CompoundK, IfK, WhileK, ReturnK } StmtKind;
 typedef enum { AssignK, OpK, ConstK, IdK, ArrIdK, CallK } ExpKind;
 typedef enum { VarK, ArrVarK, FunK, ParamK, ArrParamK } DeclKind;
 
-/* tipos da linguagem: usados nas declaracoes e na checagem de tipos */
-typedef enum { Void, Integer, IntArray } ExpType;
+/* tipos da linguagem: usados nas declaracoes e na checagem de tipos.
+ * ErrorType so aparece em expressoes: e o tipo de um nome que ja gerou erro
+ * (nao declarado, ou funcao usada como valor), para que esse erro nao gere
+ * outros em cascata                                                        */
+typedef enum { Void, Integer, IntArray, ErrorType } ExpType;
 
 #define MAXCHILDREN 3
 

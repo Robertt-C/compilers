@@ -62,6 +62,7 @@ int main(int argc, char *argv[])
 {
     int token;
     int scanOnly = 0;
+    int lexError = 0;
     int parseError = 0;
 
     if (argc == 3 && strcmp(argv[1], "--scan") == 0)
@@ -92,7 +93,9 @@ int main(int argc, char *argv[])
         /* rastreio do scanner: linha, token e lexema */
         do {
             token = getToken();
-            if (token != ERROR)
+            if (token == ERROR)
+                lexError = 1;         /* a mensagem ja saiu em getToken */
+            else
                 printf("%4d: %-9s %s\n", lineno, nomeToken(token), tokenString);
             if (token == ID)
                 free(yylval.identifier.name);
@@ -130,8 +133,10 @@ int main(int argc, char *argv[])
     }
 
     fclose(source);
+
+    /* codigo de saida: 1 se houve erro (no --scan, erro lexico), 0 se nao */
     if (scanOnly) {
-        return 0;
+        return lexError;
     }
 
     return parseError;

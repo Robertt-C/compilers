@@ -5,6 +5,9 @@
  * ===========================================================================
  */
 %{
+#include <errno.h>
+#include <limits.h>
+
 #include "scan.h"
 
 /* lexema do ultimo token (declarado em scan.h) */
@@ -42,7 +45,19 @@ letra   [a-zA-Z]
                 return ID;
             }
 {digito}+   {
-                yylval.number = atoi(yytext);
+                /* Um NUM maior que o maior int (2147483647) nao cabe no
+                 * valor do token: e erro lexico, em vez de virar outro
+                 * numero em silencio.                                   */
+                long valor;
+
+                errno = 0;
+                valor = strtol(yytext, NULL, 10);
+                if (errno == ERANGE || valor > INT_MAX) {
+                    lexemaErro = yytext;
+                    linhaErro  = lineno;
+                    return ERROR;
+                }
+                yylval.number = (int)valor;
                 return NUM;
             }
 

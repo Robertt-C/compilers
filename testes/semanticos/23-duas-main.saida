@@ -1,0 +1,20 @@
+ERRO SEMÂNTICO: main LINHA: 9 ('main' ja foi declarado no escopo global)
+
+Arvore sintatica:
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: output
+        Const: 1
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: output
+        Const: 2
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         6 11
+main           funcao        void  global         4
+
+1 erro(s) semantico(s) encontrado(s).

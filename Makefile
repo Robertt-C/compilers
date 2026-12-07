@@ -3,7 +3,8 @@
 #   make teste   compila os programas de testes/ e confere as saidas
 #   make saidas  regera os arquivos .saida dos testes
 #   make entrega gera o .zip para o Moodle (versao do ultimo commit)
-#   make clean   apaga os arquivos gerados
+#   make clean   apaga o executavel e os .o (lex.yy.c, parser.c e parser.h
+#                ficam, para que o projeto compile sem flex e bison)
 
 CC     = gcc
 CFLAGS = -Wall
@@ -91,6 +92,6 @@ entrega:
 	@echo "gerado: $(ENTREGA)"
 
 clean:
-	rm -f cminus *.o lex.yy.c
+	rm -f cminus *.o
 
 .PHONY: teste saidas entrega clean
