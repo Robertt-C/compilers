@@ -21,6 +21,11 @@ int usaVetor(int w[])
     return w[0];
 }
 
+int semReturn(int n)      /* ERRO: funcao int sem comando return */
+{
+    output(n);
+}
+
 void main(void)
 {
     int x;

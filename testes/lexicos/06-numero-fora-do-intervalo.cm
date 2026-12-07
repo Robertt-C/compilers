@@ -1,0 +1,12 @@
+/* ERRO LEXICO: NUM maior que o maior int (2147483647). O valor nao cabe
+   no token, entao o scanner acusa o lexema, em vez de troca-lo em silencio
+   por outro numero. O proprio 2147483647 ainda e valido. */
+int v[4294967296];       /* ERRO: 2^32 nao cabe em int */
+
+void main(void)
+{
+    int x;
+    x = 2147483647;      /* valido: o maior int */
+    x = 99999999999;     /* ERRO: fora do intervalo de int */
+    output(x);
+}

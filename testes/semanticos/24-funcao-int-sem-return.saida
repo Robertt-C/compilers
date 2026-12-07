@@ -1,0 +1,40 @@
+ERRO SEMÂNTICO: dobro LINHA: 5 (funcao int 'dobro' nao tem comando return)
+
+Arvore sintatica:
+  Declaracao de funcao: int dobro
+    Parametro: int n
+    Bloco
+      Chamada: output
+        Op: *
+          Id: n
+          Const: 2
+  Declaracao de funcao: int positivo
+    Parametro: int n
+    Bloco
+      If
+        Op: >
+          Id: n
+          Const: 0
+        Return
+          Id: n
+  Declaracao de funcao: void main
+    Bloco
+      Chamada: output
+        Op: +
+          Chamada: dobro
+            Const: 1
+          Chamada: positivo
+            Const: 2
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         7 17
+dobro          funcao        int   global         5 17
+n              parametro     int   dobro          5 7
+positivo       funcao        int   global         10 17
+n              parametro     int   positivo       10 12 12
+main           funcao        void  global         15
+
+1 erro(s) semantico(s) encontrado(s).

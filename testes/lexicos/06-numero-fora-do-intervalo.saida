@@ -1,0 +1,4 @@
+ERRO LÉXICO: 4294967296 LINHA: 4
+ERRO LÉXICO: 99999999999 LINHA: 10
+
+Compilacao interrompida por erro(s) lexico(s) ou sintatico(s): a analise semantica, a arvore e a tabela de simbolos nao sao geradas.

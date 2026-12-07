@@ -16,7 +16,8 @@
  *
  * Os tipos de uma expressao sao Integer (valor int), IntArray (vetor sem
  * indice, so aceito como argumento de parametro vetor) e Void (chamada de
- * funcao void, que nao produz valor).
+ * funcao void, que nao produz valor). Um nome que ja gerou erro recebe
+ * ErrorType, aceito em qualquer contexto, para nao gerar erros em cascata.
  * ===========================================================================
  */
 #include <stdarg.h>
@@ -272,12 +273,12 @@ void buildSymtab(TreeNode *syntaxTree)
 {
     TreeNode *t;
 
+    /* com mais de uma main, guarda a ultima: e ela que deve fechar o
+     * programa, e as anteriores sao acusadas como redeclaracao          */
     mainDecl = NULL;
     for (t = syntaxTree; t != NULL; t = t->sibling)
-        if (isDecl(t, FunK) && strcmp(t->attr.name, "main") == 0) {
+        if (isDecl(t, FunK) && strcmp(t->attr.name, "main") == 0)
             mainDecl = t;
-            break;
-        }
 
     st_enterScope("global");
     declareBuiltins();
@@ -294,16 +295,22 @@ void buildSymtab(TreeNode *syntaxTree)
 /* funcao cujo corpo esta sendo checado (para os comandos return) */
 static TreeNode *currentFunction;
 
+/* 1 se o corpo da funcao atual tem algum comando return */
+static int returnSeen;
+
 static void enterFunction(TreeNode *t)
 {
-    if (isDecl(t, FunK))
+    if (isDecl(t, FunK)) {
         currentFunction = t;
+        returnSeen = 0;
+    }
 }
 
-/* exige que a expressao 'e' tenha valor int; 'context' diz onde ela esta */
+/* exige que a expressao 'e' tenha valor int; 'context' diz onde ela esta.
+ * ErrorType e aceito: o erro dessa expressao ja foi acusado              */
 static void requireInt(const TreeNode *e, const char *context)
 {
-    if (e == NULL || e->type == Integer)
+    if (e == NULL || e->type == Integer || e->type == ErrorType)
         return;
     if (e->type == IntArray)
         semanticError(exprName(e), e->lineno,
@@ -323,7 +330,10 @@ static void checkArguments(TreeNode *call, TreeNode *fun)
     int position = 1;
 
     while (param != NULL && arg != NULL) {
-        if (isDecl(param, ArrParamK)) {
+        if (arg->type == ErrorType) {
+            /* erro ja acusado (nome nao declarado, por exemplo): o tipo do
+             * argumento e desconhecido, entao nao e comparado            */
+        } else if (isDecl(param, ArrParamK)) {
             if (arg->type != IntArray)
                 semanticError(call->attr.name, arg->lineno,
                               "argumento %d de '%s' deve ser um vetor",
@@ -367,11 +377,15 @@ static void checkExp(TreeNode *t)
 
     case IdK:
         t->type = Integer;
-        if (isDecl(decl, FunK))
+        if (decl == NULL) {
+            t->type = ErrorType;          /* ja acusada como nao declarada */
+        } else if (isDecl(decl, FunK)) {
             semanticError(t->attr.name, t->lineno,
                           "funcao '%s' usada como variavel", t->attr.name);
-        else if (isArrayDecl(decl))
+            t->type = ErrorType;
+        } else if (isArrayDecl(decl)) {
             t->type = IntArray;
+        }
         break;
 
     case ArrIdK:
@@ -386,7 +400,7 @@ static void checkExp(TreeNode *t)
         break;
 
     case CallK:
-        t->type = Integer;
+        t->type = ErrorType;
         if (decl == NULL)
             break;                        /* ja acusada como nao declarada */
         if (!isDecl(decl, FunK)) {
@@ -429,6 +443,7 @@ static void checkStmt(TreeNode *t)
     case ReturnK:
         if (currentFunction == NULL)
             break;
+        returnSeen = 1;
         if (currentFunction->type == Void && t->child[0] != NULL)
             semanticError(currentFunction->attr.name, t->lineno,
                           "funcao void '%s' nao pode retornar valor",
@@ -462,6 +477,13 @@ static void checkNode(TreeNode *t)
              t->child[0]->kind.exp != ConstK || t->child[0]->attr.val <= 0))
             semanticError(t->attr.name, t->lineno,
                           "tamanho do vetor '%s' deve ser um numero positivo",
+                          t->attr.name);
+        /* funcao int deve retornar valor (apendice A.2): o corpo precisa
+         * ter ao menos um return. Nao se verifica se todos os caminhos do
+         * corpo chegam a um return, o que exigiria analise de fluxo.      */
+        if (isDecl(t, FunK) && t->type == Integer && !returnSeen)
+            semanticError(t->attr.name, t->lineno,
+                          "funcao int '%s' nao tem comando return",
                           t->attr.name);
         break;
     }

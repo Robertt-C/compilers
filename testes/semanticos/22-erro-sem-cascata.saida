@@ -1,0 +1,46 @@
+ERRO SEMÂNTICO: y LINHA: 13 (variavel 'y' nao declarada)
+ERRO SEMÂNTICO: fantasma LINHA: 14 (funcao 'fantasma' nao declarada)
+ERRO SEMÂNTICO: primeiro LINHA: 15 (funcao 'primeiro' usada como variavel)
+ERRO SEMÂNTICO: x LINHA: 16 ('x' nao e uma funcao)
+
+Arvore sintatica:
+  Declaracao de funcao: int primeiro
+    Parametro vetor: int a[]
+    Bloco
+      Return
+        Vetor: a
+          Const: 0
+  Declaracao de funcao: void main
+    Bloco
+      Declaracao de variavel: int x
+      Atribuicao: =
+        Id: x
+        Chamada: primeiro
+          Id: y
+      Atribuicao: =
+        Id: x
+        Chamada: primeiro
+          Chamada: fantasma
+      Atribuicao: =
+        Id: x
+        Chamada: primeiro
+          Id: primeiro
+      Atribuicao: =
+        Id: x
+        Chamada: primeiro
+          Chamada: x
+            Const: 1
+      Chamada: output
+        Id: x
+
+Tabela de simbolos:
+Nome           Categoria     Tipo  Escopo         Linhas
+-------------  ------------  ----  -------------  ------
+input          funcao        int   global        
+output         funcao        void  global         17
+primeiro       funcao        int   global         5 13 14 15 15 16
+a              param. vetor  int   primeiro       5 7
+main           funcao        void  global         10
+x              variavel      int   main           12 13 14 15 16 16 17
+
+4 erro(s) semantico(s) encontrado(s).

@@ -1,0 +1,12 @@
+/* ERRO SEMANTICO: duas funcoes main. A segunda e acusada como redeclaracao
+   de 'main'. Como a ultima declaracao do programa e uma void main(void),
+   nao ha erro de "main deve ser a ultima declaracao do programa". */
+void main(void)
+{
+    output(1);
+}
+
+void main(void)          /* ERRO: main ja foi declarada */
+{
+    output(2);
+}
